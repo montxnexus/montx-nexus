@@ -192,3 +192,25 @@ dialog.mx-v8-daily-tasks .mx-v8-daily-actions{gap:6px}
 .mx8-connection-recovery .mx8-connection-actions button{min-height:44px;padding:9px 13px;border-radius:11px;}
 @media(prefers-color-scheme:dark){.mx8-connection-recovery .mx8-connection-retry{background:#e8e8e5;border-color:#e8e8e5;color:#171717;}}
 @media(prefers-reduced-motion:reduce){.mx8-connection-recovery .mx8-connection-retry{transition:none;}}
+
+/* Scoped Material Request mini action dialogs */
+dialog.mx8-mini-action{box-sizing:border-box;width:min(390px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);padding:16px;border-radius:20px;overflow:auto;}
+.mx8-mini-action>.mx7-row{margin:0 0 10px;gap:8px;align-items:center;}
+.mx8-mini-action>.mx7-row h2{font-size:18px;line-height:1.25;margin:0;}
+.mx8-mini-action>.mx7-row button{flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;font-size:23px;line-height:1;}
+.mx8-mini-action>div>p{font-size:13px;line-height:1.45;margin:8px 0;}
+.mx8-mini-summary{display:grid;gap:3px;padding:10px 12px;border:1px solid var(--border,rgba(128,128,128,.25));border-radius:12px;margin-bottom:10px;overflow-wrap:anywhere;}
+.mx8-mini-summary strong{font-size:14px}.mx8-mini-summary span{font-size:12px;opacity:.8}
+.mx8-mini-action .mx7-form,.mx8-mini-action .mx75-receipt-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin:0;}
+.mx8-mini-action [hidden]{display:none!important}
+.mx8-mini-action .mx7-field{display:grid;gap:4px;font-size:12px;margin:0;min-width:0;}
+.mx8-mini-action .form-control{box-sizing:border-box;width:100%;min-width:0;min-height:44px;font-size:16px;padding:8px 10px;}
+.mx8-mini-action textarea.form-control{min-height:64px;height:64px;resize:vertical;}
+.mx8-mini-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px;margin-top:4px;}
+.mx8-mini-actions button{width:100%;min-width:0;min-height:44px;padding:8px;border-radius:12px;white-space:normal;font-size:13px;}
+.mx8-mini-action[data-request-action="cancelled"] .mx8-mini-actions button[type="submit"]{background:#a62e32;color:white;border-color:#a62e32;}
+.mx8-mini-status:empty{display:none}
+.mx8-mini-action button[aria-busy="true"]::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:6px;animation:mx8MiniSpin .8s linear infinite;}
+@keyframes mx8MiniSpin{to{transform:rotate(360deg)}}
+@media(max-width:768px){dialog.mx8-mini-action{margin:auto auto max(12px,env(safe-area-inset-bottom));max-height:calc(100dvh - 24px - env(safe-area-inset-bottom));}}
+@media(prefers-reduced-motion:reduce){.mx8-mini-action button[aria-busy="true"]::before{animation:none}}

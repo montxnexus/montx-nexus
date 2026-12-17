@@ -143,3 +143,37 @@ html body .mx42-kpi{border-radius:18px;min-height:136px;padding:14px}.mx42-kpi.t
 .mx-final-charts{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start}.mx-final-charts .mx-final-gauge{grid-column:1;grid-row:1;background:#141414}.mx-final-charts .mx42-month{grid-column:2;grid-row:1}.mx-final-charts article{border-radius:18px;min-height:0}.mx-final-charts .mx41-heat{grid-column:2;grid-row:2}.mx42-month .mx-final-bars{height:180px;padding:0;gap:4px;align-items:stretch}.mx42-month .mx-final-bars>button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;min-width:0;min-height:0;height:100%;gap:5px}.mx-master-bartrack{display:flex;align-items:flex-end;justify-content:center;width:100%;flex:1;min-height:0;border-bottom:1px solid #8884}.mx42-month .mx-final-bars>button small{position:static!important;display:block;white-space:nowrap;font-size:10px;line-height:16px}.mx42-month .mx-final-bars>button i{max-width:32px;border-radius:12px 12px 3px 3px}.mx-final-gauge svg{max-height:165px}.mx43-site{border:1px solid var(--mx-line);border-radius:12px}.mx43-site-metrics strong{font-variant-numeric:tabular-nums}
 @media(max-width:767px){.mx-final-charts{grid-template-columns:minmax(0,1fr)}.mx-final-charts .mx-final-gauge,.mx-final-charts .mx42-month,.mx-final-charts .mx41-heat{grid-column:auto;grid-row:auto}.mx42-month .mx-final-bars>button small{font-size:8px}.mx42-month .mx-final-bars{height:150px}html body :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px}html body main.main{min-width:0}}
 @media(prefers-reduced-motion:reduce){html body *,html body *::before,html body *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* V8 Daily Tasks: compact Corbel Monochrome view, notification system only. */
+@media screen{
+dialog.mx-v8-daily-tasks .mx75-notifications{display:grid;gap:10px;align-content:start;min-height:0;max-height:min(58dvh,540px);overflow-y:auto;overscroll-behavior:contain;padding:2px 1px 10px!important}
+dialog.mx-v8-daily-tasks .mx-v8-daily-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--mx-ui-surface,#f0f0ef);border:1px solid var(--border,#8883);border-radius:14px;padding:12px}
+dialog.mx-v8-daily-tasks .mx-v8-daily-count{display:grid;gap:2px}
+dialog.mx-v8-daily-tasks .mx-v8-daily-count strong{font-size:26px;font-weight:750;line-height:1.05;font-variant-numeric:tabular-nums}
+dialog.mx-v8-daily-tasks .mx-v8-daily-count>span,dialog.mx-v8-daily-tasks .mx-v8-daily-site-count{font-size:11px;color:var(--text-muted,var(--text-secondary));line-height:1.3}
+dialog.mx-v8-daily-tasks .mx-v8-daily-site-count{text-align:right;white-space:nowrap}
+dialog.mx-v8-daily-tasks .mx-v8-daily-group{display:grid;gap:7px;min-width:0}
+dialog.mx-v8-daily-tasks .mx-v8-daily-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 2px 0}
+dialog.mx-v8-daily-tasks .mx-v8-daily-group-head strong{font-size:13px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+dialog.mx-v8-daily-tasks .mx-v8-daily-group-head>span{font-size:10px;color:var(--text-muted,var(--text-secondary));white-space:nowrap}
+dialog.mx-v8-daily-tasks .mx-v8-daily-card{display:grid;gap:9px;min-width:0;padding:11px 12px;background:var(--bg-secondary,#fff);border:1px solid var(--border,#8883);border-radius:13px;box-shadow:none}
+dialog.mx-v8-daily-tasks .mx-v8-daily-info{display:grid;gap:5px;min-width:0}
+dialog.mx-v8-daily-tasks .mx-v8-daily-info>strong{font-size:12px;line-height:1.4;font-weight:650;overflow-wrap:anywhere}
+dialog.mx-v8-daily-tasks .mx-v8-daily-meta{display:flex;align-items:center;gap:6px}
+dialog.mx-v8-daily-tasks .mx-v8-daily-status{display:inline-flex;align-items:center;gap:5px;font-size:10px;line-height:1.4;color:var(--text-muted,var(--text-secondary))}
+dialog.mx-v8-daily-tasks .mx-v8-daily-status:before{content:'';width:6px;height:6px;border-radius:50%;background:#bf8c4a;flex:none}
+dialog.mx-v8-daily-tasks .mx-v8-daily-actions{display:flex;flex-wrap:wrap;gap:7px}
+dialog.mx-v8-daily-tasks .mx-v8-daily-actions button{flex:1 1 100px;min-width:0;min-height:44px!important;border-radius:11px!important;font-size:12px!important;font-weight:600;line-height:1.35;padding:8px 10px!important;white-space:normal;transition:transform 180ms cubic-bezier(.22,1,.36,1),background-color 180ms!important}
+dialog.mx-v8-daily-tasks .mx-v8-daily-actions button:active:not(:disabled){transform:scale(.97)!important;filter:brightness(.93)}
+dialog.mx-v8-daily-tasks .mx-v8-daily-actions button:not(:first-child){background:var(--mx-ui-surface,#f0f0ef)!important;color:var(--text-primary)!important;border:1px solid var(--border,#8884)!important}
+dialog.mx-v8-daily-tasks .mx-v8-daily-empty{padding:20px 12px;text-align:center;display:grid;gap:5px;justify-items:center}
+dialog.mx-v8-daily-tasks .mx-v8-daily-empty strong{font-size:15px}
+dialog.mx-v8-daily-tasks .mx-v8-daily-empty p{font-size:12px;color:var(--text-muted,var(--text-secondary));margin:0}
+@media(max-width:768px){
+dialog.mx-v8-daily-tasks .mx75-notifications{max-height:calc(75dvh - 142px);gap:8px}
+dialog.mx-v8-daily-tasks .mx-v8-daily-card{padding:10px}
+dialog.mx-v8-daily-tasks .mx-v8-daily-actions{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){dialog.mx-v8-daily-tasks .mx-v8-daily-actions button{transition:none!important}}
+}

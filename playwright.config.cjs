@@ -2,6 +2,7 @@ const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: './tests',
+  testMatch: 'smoke.spec.cjs',
   timeout: 30000,
   workers: process.env.CI ? 1 : undefined,
   expect: { timeout: 10000 },

@@ -34,6 +34,7 @@ function idleWarm(){if(location.origin!==base.origin)return;const preferred=['at
 async function go(input,{pop=false}={}){
  const target=urlFor(input);if(!target||!hooks)return false;
  const {u,p}=target;
+ const navigationStarted=performance.now();
  // Keep the latest user intent during asynchronous route setup; never cancel the active write or bypass guards.
  if(switching){pendingNavigation={href:u.href,pop};return false;}if(p===current){if(!pop&&u.hash){history.pushState({mx7:true},'',u);document.getElementById(u.hash.slice(1))?.scrollIntoView()}return true;}
  if(!MontX.can(p,'view')){MontXDialog.notify('You do not have permission to open this page.');if(pop)history.pushState({mx7:true},'',new URL(current,base));return false;}
@@ -75,10 +76,28 @@ async function go(input,{pop=false}={}){
   if(!pop)history.pushState({mx7:true},'',u);
   hooks.page?.(p);await mount(p);hooks.after?.(p);
   dirty=false;restore(p);if(u.hash)document.getElementById(u.hash.slice(1))?.scrollIntoView();
-  document.dispatchEvent(new CustomEvent('montx:route',{detail:{page:p}}));
-  // Flush the new style/layout before exposing the incoming content. Avoid translating long scroll containers.
+  document.dispatchEvent(new CustomEvent('montx:route',{detail:{page:p,elapsedMs:Math.round(performance.now()-navigationStarted)}}));
+  // The application is interactive immediately after commit. Motion is purely visual
+  // and does not delay route initialization, input handling, or network requests.
   document.body.classList.remove('mx-route-committing');
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const nodes=[...main.querySelectorAll('h1,.metric,.mx-final-charts>article,.mx7-record')].filter(x=>!x.closest('[hidden],dialog,.modal')).slice(0,12);nodes.forEach((el,i)=>el.animate([{opacity:.15,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:i===0?200:500,delay:Math.min(i*65,390),easing:'cubic-bezier(.22,1,.36,1)'}));}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof Element.prototype.animate==='function'){
+   const ease='cubic-bezier(.22,1,.36,1)';
+   const visible=el=>!el.closest('[hidden],dialog,.modal')&&el.getClientRects().length>0;
+   const headings=[...main.querySelectorAll('.page-head h1,.welcome h1,h1')].filter(visible).slice(0,1);
+   const cards=[...main.querySelectorAll('.metrics .metric,.mx753-finance-grid>.metric,.mx7-record')].filter(visible).slice(0,8);
+   const charts=[...main.querySelectorAll('.mx-final-charts>article,.mx-overview-extra>article')].filter(visible).slice(0,4);
+   // Two-second cinematic rhythm as in the approved reference: reveal, then
+   // KPIs, then secondary charts. Animate only opacity/transform for smoothness.
+   const reveal=(el,delay,duration,dy)=>{
+    const prior=el.getAnimations().filter(a=>a.effect?.target===el);
+    prior.forEach(a=>a.cancel());
+    el.animate([{opacity:0.18,transform:'translate3d(0,'+dy+'px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],
+      {duration,delay,easing:ease,fill:'none'});
+   };
+   headings.forEach(el=>reveal(el,90,340,9));
+   cards.forEach((el,i)=>reveal(el,220+Math.min(i,5)*105,690,12));
+   charts.forEach((el,i)=>reveal(el,490+i*180,960,10));
+  }
   return true;
  }catch(e){if(committed){document.body.classList.add('montx-locked');MontXDialog.notify('Route initialization failed. Reload to recover: '+e.message);const box=document.createElement('section');box.className='mx-boot-error';const h=document.createElement('h2');h.textContent='Workspace needs to reload';const text=document.createElement('p');text.textContent=e.message;const b=document.createElement('button');b.className='btn btn-primary';b.textContent='Reload workspace';b.onclick=()=>location.reload();box.append(h,text,b);document.body.append(box);}else MontXDialog.notify(e.message);if(pop&&!committed)history.pushState({mx7:true},'',new URL(current,base));return false;}
  finally{document.body.classList.remove('mx-route-committing','mx-route-loading');if(!committed)stagedStyles.forEach(l=>l.remove());switching=false;

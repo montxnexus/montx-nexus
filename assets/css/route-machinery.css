@@ -1,0 +1,80 @@
+/* Reference-matched machinery dialogs, isolated to these two modals. */
+.mx-machinery-dialog{--md-bg:#f7f8f2;--md-soft:#eef1e9;--md-line:#dce1d6;--md-field:#f7f8f2;--md-edge:#c7cec3;--md-text:#18211b;--md-muted:#606a60;--md-green:#285f48;--md-total:#e2ebde;--md-pad:18px}
+[data-theme=dark] .mx-machinery-dialog{--md-bg:#232c26;--md-soft:#29352d;--md-line:#3d4b41;--md-field:#202a24;--md-edge:#536257;--md-text:#eef2e9;--md-muted:#b8c3b8;--md-green:#79c49b;--md-total:#304438}
+.mx-machinery-dialog .modal-dialog{width:min(460px,calc(100vw - 24px));max-width:460px;margin:12px auto;height:calc(100dvh - 24px)}
+#workModal.mx-machinery-dialog .modal-dialog{width:min(560px,calc(100vw - 24px));max-width:560px}
+.mx-machinery-dialog .modal-content{background:var(--md-bg)!important;border:1px solid var(--md-line)!important;border-radius:16px!important;box-shadow:0 15px 42px #20382730!important;max-height:100%;overflow:hidden;color:var(--md-text)}
+.mx-machinery-dialog .modal-content>form{display:flex;flex-direction:column;min-height:0;max-height:100%;overflow:hidden}
+.mx-machinery-dialog .modal-header{display:flex;align-items:center;gap:10px;padding:13px var(--md-pad)!important;background:var(--md-bg);border-bottom:1px solid var(--md-line);flex-shrink:0}
+.mx-machinery-dialog .mx-md-icon{display:grid;place-items:center;width:33px;height:33px;flex:0 0 33px;color:var(--md-green)}
+.mx-machinery-dialog .mx-ref-icon{width:17px;height:17px;flex:none;display:block}
+.mx-machinery-dialog .mx-md-icon .mx-ref-icon{width:30px;height:30px}
+.mx-machinery-dialog .mx-md-heading{flex:1;min-width:0}
+.mx-machinery-dialog .modal-title{font-size:18px!important;line-height:1.25;font-weight:750!important;letter-spacing:-.025em;margin:0;color:var(--md-text)}
+.mx-machinery-dialog .mx-md-heading p{margin:3px 0 0;font-size:12px;line-height:1.4;color:var(--md-muted)}
+.mx-machinery-dialog .btn-close{margin:0!important;padding:6px!important;opacity:.85;flex:none}
+.mx-machinery-dialog .modal-body{display:grid;padding:12px var(--md-pad)!important;gap:10px;align-content:start;min-width:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--md-edge) transparent}
+.mx-machinery-dialog .mx-field{display:grid;font-size:12px;font-weight:650;letter-spacing:0;line-height:1.35;gap:5px;color:var(--md-text);min-width:0;margin:0}
+.mx-machinery-dialog .mx-ref-required{color:#a13636}
+[data-theme=dark] .mx-machinery-dialog .mx-ref-required{color:#f5a5a5}
+.mx-machinery-dialog .form-control,.mx-machinery-dialog .form-select{background-color:var(--md-field);border:1px solid var(--md-edge);border-radius:7px!important;min-height:36px;font-size:13px!important;line-height:1.3;color:var(--md-text);font-weight:500;box-shadow:none;min-width:0;width:100%;margin:0}
+.mx-machinery-dialog .form-control{padding:8px 10px!important}
+.mx-machinery-dialog .form-select{padding:8px 26px 8px 10px!important;background-position:right 9px center;background-size:12px 12px}
+.mx-machinery-dialog .form-control:focus,.mx-machinery-dialog .form-select:focus{border-color:var(--md-green);box-shadow:0 0 0 3px #37654f20;outline:0}
+.mx-machinery-dialog .form-control::placeholder{color:var(--md-muted);opacity:.85}
+.mx-machinery-dialog .mx-ref-input{position:relative;display:block;min-width:0}
+.mx-machinery-dialog .mx-ref-input>.mx-ref-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--md-green);z-index:1}
+.mx-machinery-dialog .mx-ref-input>.form-control,.mx-machinery-dialog .mx-ref-input>.form-select{padding-left:35px!important}
+.mx-machinery-dialog .form-text{font-size:11px;line-height:1.4;color:var(--md-muted);margin:0;overflow-wrap:anywhere}
+.mx-machinery-dialog .modal-footer{display:flex;gap:9px;padding:12px var(--md-pad)!important;background:var(--md-bg);border-top:1px solid var(--md-line);flex-shrink:0;flex-wrap:nowrap}
+.mx-machinery-dialog .modal-footer>.btn{margin:0;min-height:40px;flex:1;min-width:0;border-radius:8px;font-weight:650;white-space:normal;font-size:13px;line-height:1.3}
+.mx-machinery-dialog .modal-footer>.btn-outline-soft{background:var(--md-soft);color:var(--md-text);border:1px solid var(--md-edge)}
+.mx-machinery-dialog .modal-footer>.btn-primary{background:#285f48;color:#fff;border:1px solid #285f48}
+.mx-machinery-dialog .modal-footer>.btn-primary:hover{background:#204e3b}
+.mx-machinery-dialog [hidden],.mx-machinery-dialog p[role=alert]:empty{display:none!important}
+#partyModal .mx-md-vendor-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#partyModal #pDetails{display:contents}
+#partyModal .mx-md-vendor-grid>*:not(.mx-md-rate),#partyModal #pDetails>*{grid-column:1/-1}
+#partyModal .mx-ref-name{order:1}#partyModal .mx-ref-phone{order:2}#partyModal #pLinked{order:2}#partyModal .mx-ref-rate-jcb{order:3}#partyModal .mx-ref-rate-tractor{order:4}#partyModal .mx-ref-sites{order:5}#partyModal .mx-ref-status{order:6}#partyModal .mx-md-vendor-grid>.form-text:not(#pLinked){order:7}#partyModal #partyError{order:8}
+#partyModal .mx-machinery-site-checks{background:var(--md-soft);border:1px solid var(--md-line);border-radius:8px;padding:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));gap:3px 7px;max-height:180px}
+#partyModal .mx-machinery-site-checks label{border:0;min-height:30px;padding:3px;letter-spacing:0;font-size:12px;font-weight:500}
+#partyModal .mx-machinery-site-checks input{width:16px;height:16px;accent-color:#285f48}
+#partyModal legend{font-size:12px!important;font-weight:650;margin:0}
+#partyModal .mx-ref-status .mx-ref-icon{color:#38804c}
+#partyModal .mx-ref-status:has(select option:checked[value=Inactive]) .mx-ref-icon{color:#8c938c}
+#workModal .mx-md-work-grid,#workModal .mx-equipment-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#workModal .mx-md-work-grid>*:not(.mx-md-half),#workModal .mx-equipment-fields>*:not(.mx-md-half),#workModal .mx-ref-vendor{grid-column:1/-1}
+#workModal .mx-md-equipment{background:transparent;border:0;border-top:1px solid var(--md-line);border-radius:0;padding:8px 0 0;gap:7px}
+#workModal .mx-machine-toggle{padding:0;min-height:24px;background:transparent;display:flex;align-items:center;gap:8px;color:var(--md-text);letter-spacing:0;margin:0}
+#workModal .mx-machine-toggle strong{font-size:14px;font-weight:750}
+#workModal .mx-machine-toggle input{width:18px;height:18px;accent-color:#285f48;flex:none;margin:0}
+#workModal #wTimes{gap:8px;grid-template-columns:minmax(0,1fr)}
+#workModal #wTimes>.mx-session{background:var(--md-soft);border:1px solid var(--md-line);border-radius:9px;padding:9px;gap:6px}
+#workModal #wTimes>.mx-session>strong,#workModal .mx-ref-session-head strong{font-size:12px;color:var(--md-text)}
+#workModal .mx-ref-session-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#workModal .mx-ref-switch{display:inline-flex;align-items:center;position:relative;width:36px;height:21px;flex:none;cursor:pointer}
+#workModal .mx-ref-switch input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#workModal .mx-ref-switch span{width:36px;height:21px;border-radius:20px;background:#c5cec4;border:1px solid #adb9ab;pointer-events:none;transition:background .15s}
+#workModal .mx-ref-switch span:after{content:"";display:block;width:15px;height:15px;background:white;border-radius:50%;margin:2px;box-shadow:0 1px 3px #0003;transition:transform .15s}
+#workModal .mx-ref-switch input:checked+span{background:#285f48;border-color:#285f48}
+#workModal .mx-ref-switch input:checked+span:after{transform:translateX(15px)}
+#workModal .mx-ref-switch input:focus-visible+span{outline:2px solid var(--md-green);outline-offset:2px}
+#workModal #wTimes .mx-time-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#workModal.mx-machinery-dialog .mx-clock-select{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.12fr);gap:5px}
+#workModal.mx-machinery-dialog .mx-clock-select .form-select{min-height:36px;border-radius:7px!important;font-size:13px!important;padding:6px 17px 6px 7px!important;background-position:right 3px center;background-size:10px 10px}
+#workModal #wTractorFields{grid-template-columns:minmax(0,1.7fr) minmax(100px,1fr)}
+#workModal .mx-md-stepper{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;align-items:stretch;border:1px solid var(--md-edge);border-radius:8px;overflow:hidden;min-width:0;background:var(--md-field)}
+#workModal .mx-md-stepper input{border:0!important;border-radius:0!important;text-align:center;appearance:textfield;-moz-appearance:textfield;padding:5px 0!important}
+#workModal .mx-md-stepper input::-webkit-inner-spin-button,#workModal .mx-md-stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#workModal .mx-md-step{border:0;background:var(--md-soft);color:var(--md-text);font-size:19px;line-height:1;min-height:38px;cursor:pointer}
+#workModal .mx-md-step:first-child{border-right:1px solid var(--md-line)}#workModal .mx-md-step:last-child{border-left:1px solid var(--md-line)}
+#workModal .mx-md-step:hover{background:var(--md-total)}
+#workModal .mx-ref-extra{font-size:11px;color:var(--md-muted)}#workModal .mx-ref-extra summary{cursor:pointer}#workModal .mx-ref-extra .mx-field{margin-top:6px}
+#workModal #wJcbPreview,#workModal #wTractorPreview{font-size:11px;color:var(--md-muted)}
+#workModal #wPreview{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:var(--md-total);color:var(--md-green);border:0;border-radius:8px;min-width:0;font-size:14px;font-weight:750;line-height:1.4;overflow-wrap:anywhere}
+#workModal .mx-ref-total-label{display:flex;align-items:center;gap:8px;color:var(--md-text);flex:none}
+#workModal #wPreviewAmount{text-align:right;font-size:17px;min-width:0}
+#workModal #wPreviewAmount[data-invalid=true]{font-size:12px;font-weight:500}
+@media(max-width:600px){.mx-machinery-dialog{--md-pad:12px}.mx-machinery-dialog .modal-dialog,#workModal.mx-machinery-dialog .modal-dialog{width:calc(100vw - 16px);margin:8px auto;height:calc(100dvh - 16px)}.mx-machinery-dialog .modal-header{padding:12px var(--md-pad)!important}.mx-machinery-dialog .modal-title{font-size:16px!important}.mx-machinery-dialog .mx-md-icon{width:28px;height:28px;flex-basis:28px}.mx-machinery-dialog .mx-md-icon .mx-ref-icon{width:26px;height:26px}.mx-machinery-dialog .modal-footer{padding:10px var(--md-pad) max(10px,env(safe-area-inset-bottom))!important}.mx-machinery-dialog .form-control,.mx-machinery-dialog .form-select{font-size:16px!important;min-height:42px}#workModal #wTimes .mx-time-fields{grid-template-columns:minmax(0,1fr);gap:8px}#workModal.mx-machinery-dialog .mx-clock-select .form-select{font-size:16px!important;min-height:42px}#workModal .mx-md-step{min-height:42px}#partyModal .mx-machinery-site-checks{grid-template-columns:repeat(2,minmax(0,1fr))}#workModal #wTractorFields{grid-template-columns:minmax(0,1fr)}#workModal .mx-ref-tractor-vendor,#workModal .mx-ref-count{grid-column:1/-1}}
+@media(max-width:370px){.mx-machinery-dialog{--md-pad:10px}#partyModal .mx-md-vendor-grid,#workModal .mx-md-work-grid{grid-template-columns:minmax(0,1fr)}#workModal #wPreview{flex-wrap:wrap}#workModal #wPreviewAmount{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.mx-machinery-dialog.show .modal-content{animation:mx-ref-enter 150ms ease-out}@keyframes mx-ref-enter{from{opacity:.88;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}

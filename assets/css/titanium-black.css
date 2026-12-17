@@ -1,0 +1,118 @@
+/* MontX V4.4 — Titanium Black, cool silver light and charcoal dark. */
+:root {
+  --accent: #25282d;
+  --accent-dark: #181b20;
+  --accent-light: #e5e8ec;
+  --primary: #25282d;
+  --primary-dark: #101216;
+  --secondary: #626971;
+  --shell-bg: #dadde0;
+  --bg-primary: #eef0f2;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f5f6f8;
+  --bg-muted: #e2e5e9;
+  --text-primary: #181b20;
+  --text-secondary: #424850;
+  --text-muted: #626971;
+  --text-light: #626971;
+  --border: #dce0e5;
+  --border-strong: #b7bec7;
+  --sidebar-text: #424850;
+  --sidebar-hover-bg: #e8ebef;
+  --sidebar-active-bg: #25282d;
+  --sidebar-active-text: #ffffff;
+  --chart-primary: #25282d;
+  --chart-secondary: #a3aab3;
+  --chart-tertiary: #737981;
+  --chart-grid: #dce0e5;
+  --chart-label: #626971;
+  --chart-fill: #e5e8ec;
+  --dropdown-bg: #ffffff;
+  --dropdown-hover: #e5e8ec;
+  --dropdown-text: #181b20;
+  --nav-surface: #ffffff;
+  --button-bg: #25282d;
+  --button-hover: #181b20;
+  --button-ink: #ffffff;
+  --shadow-sm: 0 3px 12px #00000006;
+  --shadow-md: 0 8px 22px #00000012;
+  --shadow-lg: 0 14px 50px #00000018;
+  --shadow-xl: 0 22px 60px #00000029;
+  --dropdown-shadow: 0 12px 30px #00000022;
+}
+html[data-theme="dark"] {
+  --accent: #e2e5e9;
+  --accent-dark: #f5f7fa;
+  --accent-light: #2d3238;
+  --primary: #f1f3f5;
+  --primary-dark: #f5f7fa;
+  --secondary: #b8bec7;
+  --shell-bg: #0c0d0f;
+  --bg-primary: #141619;
+  --bg-secondary: #202327;
+  --bg-tertiary: #292d32;
+  --bg-muted: #343940;
+  --text-primary: #f1f3f5;
+  --text-secondary: #d1d6de;
+  --text-muted: #9ca3af;
+  --text-light: #9ca3af;
+  --border: #363b42;
+  --border-strong: #5d6570;
+  --sidebar-text: #d1d6de;
+  --sidebar-hover-bg: #2d3238;
+  --sidebar-active-bg: #e2e5e9;
+  --sidebar-active-text: #141619;
+  --chart-primary: #e2e5e9;
+  --chart-secondary: #777f89;
+  --chart-tertiary: #9ca3af;
+  --chart-grid: #363b42;
+  --chart-label: #9ca3af;
+  --chart-fill: #2d3238;
+  --dropdown-bg: #202327;
+  --dropdown-hover: #2d3238;
+  --dropdown-text: #f1f3f5;
+  --nav-surface: #202327;
+  --button-bg: #e2e5e9;
+  --button-hover: #f5f7fa;
+  --button-ink: #141619;
+}
+
+/* Shared controls and popups: keep status colors semantic, not decorative. */
+html { --bs-primary:var(--button-bg); --bs-primary-rgb:37,40,45; }
+html[data-theme="dark"] { --bs-primary-rgb:226,229,233; }
+.mx-dialog-overlay {background:rgba(12,13,15,.64);}
+.mx-confirm-dialog::backdrop {background:rgba(12,13,15,.56);}
+.mx-confirm-ok {background:var(--button-bg);color:var(--button-ink);}
+.mx-confirm-dialog[data-tone=danger] .mx-confirm-ok {background:#ad493f;color:#fff;}
+.mx-confirm-dialog[data-tone=warning] .mx-confirm-ok {background:#8e6427;color:#fff;}
+.toast {background:#181b20!important;color:#ffffff!important;border-color:#424850!important;}
+.role-option.active {background:var(--accent-light);color:var(--accent-dark);}
+.field input:focus {box-shadow:0 0 0 3px var(--accent-light);}
+/* Machinery reference dialogs use the same surface and ink tokens. */
+.mx-machinery-dialog, [data-theme=dark] .mx-machinery-dialog {
+ --md-bg:var(--bg-secondary);--md-soft:var(--bg-tertiary);--md-line:var(--border);
+ --md-field:var(--bg-secondary);--md-edge:var(--border-strong);--md-text:var(--text-primary);
+ --md-muted:var(--text-muted);--md-green:var(--accent-dark);--md-total:var(--bg-muted);
+}
+.mx-machinery-dialog .modal-footer>.btn-primary {background:var(--button-bg);color:var(--button-ink);border-color:var(--button-bg);}
+.mx-machinery-dialog .modal-footer>.btn-primary:hover {background:var(--button-hover);color:var(--button-ink);}
+.mx-machinery-dialog .form-control:focus,.mx-machinery-dialog .form-select:focus {box-shadow:0 0 0 3px var(--accent-light);}
+#partyModal .mx-machinery-site-checks input,#workModal .mx-machine-toggle input {accent-color:var(--button-bg);}
+#workModal .mx-ref-switch span {background:var(--bg-muted);border-color:var(--border-strong);}
+#workModal .mx-ref-switch input:checked+span {background:var(--button-bg);border-color:var(--button-bg);}
+html[data-theme=dark] #workModal .mx-ref-switch input:checked+span::after {background:var(--button-ink);}
+/* Inward has an independent component palette; align it with the workspace. */
+@media screen {
+ #materialInward,[data-theme=dark] #materialInward {--shell:var(--shell-bg);--bg:var(--bg-primary);--card:var(--bg-secondary);--ink:var(--text-primary);--muted:var(--text-muted);--line:var(--border);--green:var(--accent-dark);--soft:var(--bg-tertiary);--shadow:var(--shadow-sm);}
+ #materialInward input:not([type=checkbox]),#materialInward select,#materialInward textarea,[data-theme=dark] #materialInward input:not([type=checkbox]),[data-theme=dark] #materialInward select,[data-theme=dark] #materialInward textarea {background:var(--bg-secondary);border-color:var(--border);color:var(--text-primary);}
+ #materialInward input::placeholder,#materialInward textarea::placeholder {color:var(--text-muted);}
+ #materialInward th,#materialInward .section,#materialInward .ledger-group summary,[data-theme=dark] #materialInward th,[data-theme=dark] #materialInward .section,[data-theme=dark] #materialInward .ledger-group summary {background:var(--bg-tertiary);color:var(--text-secondary);}
+ #materialInward .track {background:var(--bg-muted);}
+ #materialInward .fill {background:var(--chart-primary);}
+ #materialInward .btn.primary,#materialInward .ledger-tabs button[aria-selected=true],[data-theme=dark] #materialInward .primary,[data-theme=dark] #materialInward .ledger-tabs button[aria-selected=true] {background:var(--button-bg);border-color:var(--button-bg);color:var(--button-ink);}
+ #materialInward .tile,[data-theme=dark] #materialInward .tile {color:var(--accent-dark);}
+ #materialInward .total,[data-theme=dark] #materialInward .total {background:var(--bg-muted);color:var(--text-primary);}
+ #materialInward .supplier-sites input {accent-color:var(--button-bg);}
+ #materialInward dialog::backdrop {background:rgba(12,13,15,.56);}
+ #materialInward button:focus-visible,#materialInward input:focus-visible,#materialInward select:focus-visible,#materialInward textarea:focus-visible {outline-color:var(--accent);}
+}

@@ -1,0 +1,51 @@
+/* MontX V4.5 — overlay rail, adaptive dock and non-blocking visual feedback.
+   Uses Titanium Black theme tokens; does not change authentication or caching. */
+.mx-infinity-loader{display:none}
+body.montx-loading>.mx-infinity-loader{position:fixed;inset:0;display:grid;place-items:center;z-index:1100;visibility:visible!important;pointer-events:none;background:var(--bg-primary);color:var(--text-primary)}
+.mx-infinity-loader svg{overflow:visible;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round}
+.mx-infinity-track{opacity:.15}
+.mx-infinity-flow{stroke-dasharray:18 82;animation:mx-infinity-flow 1.4s linear infinite}
+@keyframes mx-infinity-flow{to{stroke-dashoffset:-100}}
+.mx-sidebar-rail{position:relative;flex:0 0 76px;width:76px;height:100%;min-width:0;z-index:30}
+.mx-sidebar-rail .sidebar.glass{position:absolute;inset:0 auto 0 0;width:76px;height:100%;padding:7px 6px!important;min-width:0;border-radius:24px;overflow:hidden;background:var(--bg-primary);transition:width 220ms cubic-bezier(.2,.75,.25,1),box-shadow 220ms ease;box-shadow:none}
+.mx-sidebar-rail .sidebar .brand{height:76px!important;min-height:76px!important;margin:0 0 7px!important}
+.mx-sidebar-rail .sidebar .mx-brand-logo{width:56px!important;max-height:32px!important;transition:width 220ms ease,max-height 220ms ease}
+.mx-sidebar-rail .sidebar .nav{border-radius:22px;gap:3px!important;padding:6px!important;min-width:0}
+.mx-sidebar-rail .sidebar .nav-link{width:100%;min-width:0;min-height:44px;display:flex;justify-content:flex-start;align-items:center;gap:12px;padding:10px 15px!important;white-space:nowrap;overflow:hidden}
+.mx-sidebar-rail .sidebar .nav-link .mx-svg{width:19px;height:19px;flex:none}
+.mx-sidebar-rail .sidebar .nav-link span,.mx-sidebar-rail .sidebar .user>div,.mx-sidebar-rail .sidebar .user>i{opacity:0;visibility:hidden;white-space:nowrap;flex:none;transition:opacity 120ms ease;pointer-events:none}
+.mx-sidebar-rail .sidebar .mx-nav-group{font-size:0;line-height:0;height:8px;padding:0!important;overflow:hidden;border-bottom:1px solid var(--border);margin:2px 10px;transition:height 220ms ease}
+.mx-sidebar-rail .sidebar-bottom{padding-top:8px;overflow:hidden}
+.mx-sidebar-rail .sidebar .user{justify-content:flex-start;padding:8px 15px!important;gap:10px;overflow:hidden;white-space:nowrap;min-height:50px}
+.mx-sidebar-rail .sidebar .user>span{width:34px;height:34px;flex:none}
+/* Expansion is an overlay: the fixed-width rail reserves only 76px. */
+@media (min-width:769px) and (hover:hover) and (pointer:fine){
+ .mx-sidebar-rail .sidebar:is(:hover,:has(:focus-visible)){width:245px;background:var(--bg-secondary);box-shadow:0 12px 35px #00000025;border:1px solid var(--border);padding:6px!important}
+ .mx-sidebar-rail .sidebar:is(:hover,:has(:focus-visible)) .mx-brand-logo{width:174px!important;max-height:76px!important}
+ .mx-sidebar-rail .sidebar:is(:hover,:has(:focus-visible)) .nav-link span,.mx-sidebar-rail .sidebar:is(:hover,:has(:focus-visible)) .user>div,.mx-sidebar-rail .sidebar:is(:hover,:has(:focus-visible)) .user>i{opacity:1;visibility:visible;transition-delay:75ms}
+ .mx-sidebar-rail .sidebar:is(:hover,:has(:focus-visible)) .mx-nav-group{font-size:9px;line-height:12px;height:24px;padding:6px 8px 4px!important;border:0;margin:0}
+ .mx-sidebar-rail .sidebar:is(:hover,:has(:focus-visible)) .user>div{flex:1;min-width:0}
+}
+/* Large touch devices use the adaptive dock as well. */
+@media (min-width:769px) and (hover:none) and (pointer:coarse){
+ .mx-sidebar-rail{display:none!important}
+ .layout .main{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (max-width:768px), (hover:none) and (pointer:coarse){
+ .mx-sidebar-rail,.mobile-menu,.sidebar-backdrop{display:none!important}
+ .mx-mobile-dock{position:fixed;z-index:1000;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin:auto;max-width:580px;display:block;padding:7px 8px;background:var(--bg-secondary);border:1px solid var(--border);box-shadow:0 8px 30px #00000024;border-radius:30px;overflow:hidden}
+ .mx-dock-track{display:flex;position:relative;align-items:center;gap:5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;scroll-padding-inline:6px;touch-action:pan-x;min-width:0;padding:3px;isolation:isolate}
+ .mx-dock-track::-webkit-scrollbar{display:none}
+ .mx-mobile-dock .mx-dock-item{display:flex;flex:0 0 46px;min-width:46px;min-height:46px;height:46px;max-width:100%;align-items:center;justify-content:center;flex-direction:row;gap:0;padding:0;border:0;border-radius:999px;background:transparent;color:var(--text-secondary);font:inherit;text-decoration:none;white-space:nowrap;transition:flex-basis 220ms ease,background-color 170ms ease,color 170ms ease,transform 170ms ease;cursor:pointer}
+ .mx-mobile-dock .mx-dock-item .mx-svg{width:22px;height:22px;flex:none}
+ .mx-mobile-dock .mx-dock-item span{max-width:0;opacity:0;overflow:hidden;font-size:12px;font-weight:650;transition:max-width 220ms ease,opacity 160ms ease}
+ .mx-mobile-dock .mx-dock-item.active{flex-basis:124px;gap:7px;padding:0 13px;background:var(--button-bg);color:var(--button-ink)}
+ .mx-mobile-dock .mx-dock-item.active span{max-width:90px;opacity:1;animation:mx-dock-label-in 180ms ease-out}
+ @keyframes mx-dock-label-in{from{opacity:0;transform:translateX(-3px)}to{opacity:1;transform:translateX(0)}}
+ .mx-mobile-dock .mx-dock-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+ .mx-mobile-dock .mx-dock-item:active{transform:scale(.95)}
+ body.modal-open .mx-mobile-dock,body:has(.mx-dialog-overlay) .mx-mobile-dock,body:has(dialog[open]) .mx-mobile-dock{visibility:hidden;pointer-events:none}
+ .mx-feedback-stack,.toast-container.position-fixed{bottom:calc(90px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (prefers-reduced-motion:reduce){.mx-infinity-flow{animation:none;stroke-dasharray:40 60}.mx-mobile-dock .mx-dock-item.active span{animation:none}.mx-sidebar-rail .sidebar,.mx-sidebar-rail .sidebar *,.mx-mobile-dock .mx-dock-item,.mx-mobile-dock .mx-dock-item span{transition:none!important}}
+@media print{.mx-sidebar-rail,.mx-mobile-dock,.mx-infinity-loader{display:none!important}}

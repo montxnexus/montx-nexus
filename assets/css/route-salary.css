@@ -1,0 +1,42 @@
+.panel{padding:18px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:16px;max-width:100%;overflow:visible}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}
+.tools > input,.tools > select,.tools > button{height:38px;padding:0 14px;border:1px solid var(--border);border-radius:9px;background:var(--bg-secondary);color:var(--text-primary);font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1;box-sizing:border-box}
+.tools > div{padding:0;border:0;background:transparent;min-width:0}
+.tools #exportStatementPdf{background:var(--accent);border:0;color:#fff;font-weight:600;box-shadow:none}
+.tools #exportStatementPdf:disabled{opacity:.55}
+.tools #sendWhatsappPdf{background:#16A34A;border:0;color:#fff;font-weight:600;box-shadow:none}
+.tools #sendWhatsappPdf:hover:not(:disabled){background:#15803D}
+.tools #sendWhatsappPdf:focus{box-shadow:none;outline:0}
+.tools #sendWhatsappPdf:disabled{opacity:.55}
+.tools #pdfHint{padding:0;border:0;background:transparent;color:var(--text-muted);width:100%;font-size:11px;margin-top:2px;line-height:1.4}
+.tbl{width:100%;min-width:780px;border-collapse:collapse}
+.tbl th,.tbl td{padding:12px 11px;border-bottom:1px solid var(--border);font-size:10px;line-height:1.35;vertical-align:middle;white-space:nowrap}
+.tbl th{color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;background:var(--bg-tertiary)}
+.tbl td{color:var(--text-secondary)}
+.wrap{overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch;max-width:100%;padding-bottom:6px}
+.money{font-weight:800;color:var(--text-primary)}
+.row-actions{display:inline-flex;align-items:center;gap:6px}
+.modal-content{background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-xl)}
+.modal-header,.modal-footer{border-color:var(--border)}
+.modal-title{font-weight:700;color:var(--text-primary)}
+.form-label{font-size:11px;font-weight:500;color:var(--text-secondary);margin-bottom:6px}
+.form-control,.form-select{background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border);border-radius:11px;font-size:12px;padding:10px 14px}
+.form-control:focus,.form-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light);outline:0}
+.table-pager{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
+.table-pager-info{font-size:11px;color:var(--text-muted)}
+.table-pager-actions{display:flex;gap:8px;align-items:center}
+
+@media(max-width:760px){
+  .page-head{flex-direction:column;align-items:stretch;gap:12px}
+  .page-head #addTx{width:100%}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .metric strong{font-size:18px;word-break:break-word}
+  .panel{padding:12px;border-radius:12px}
+  .tools{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+  .tools > *,.tools > div,.tools > div > *{width:100%!important;max-width:100%!important;min-width:0!important}
+  .tools > input,.tools > select,.tools > button{height:42px;font-size:13px}
+  .tools #pdfHint{text-align:left;font-size:11px}
+}
+@media(max-width:480px){
+  #txModal .col-6{width:100%}
+}

@@ -214,3 +214,19 @@ dialog.mx8-mini-action{box-sizing:border-box;width:min(390px,calc(100vw - 24px))
 @keyframes mx8MiniSpin{to{transform:rotate(360deg)}}
 @media(max-width:768px){dialog.mx8-mini-action{margin:auto auto max(12px,env(safe-area-inset-bottom));max-height:calc(100dvh - 24px - env(safe-area-inset-bottom));}}
 @media(prefers-reduced-motion:reduce){.mx8-mini-action button[aria-busy="true"]::before{animation:none}}
+
+/* Material request dialogs: explicit desktop/mobile cascade boundary. */
+html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action[open]{
+ width:min(370px,calc(100vw - 24px))!important;max-width:min(370px,calc(100vw - 24px))!important;min-width:0!important;
+ height:auto!important;min-height:0!important;max-height:calc(100dvh - 32px)!important;
+ padding:14px!important;border-radius:20px!important;inset:0!important;margin:auto!important;overflow:auto!important;
+}
+html body #mx7Dialog.mx8-mini-action .mx7-form{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+html body #mx7Dialog.mx8-mini-action .mx8-mini-actions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)!important;gap:8px!important}
+html body #mx7Dialog.mx8-mini-action .mx8-mini-actions>button{width:100%!important;min-width:0!important}
+html body #mx7Dialog.mx8-mini-action .mx8-supplier-options{border:0;padding:0;margin:0;min-width:0}
+html body #mx7Dialog.mx8-mini-action .mx8-supplier-list{display:grid;gap:6px;max-height:208px;overflow-y:auto}
+html body #mx7Dialog.mx8-mini-action .mx8-supplier-option{display:flex!important;align-items:center;gap:10px;min-height:44px;padding:8px 10px;border:1px solid var(--border,#8885);border-radius:12px;cursor:pointer}
+html body #mx7Dialog.mx8-mini-action .mx8-supplier-option:has(input:checked){background:rgba(128,128,128,.13);border-color:currentColor}
+html body #mx7Dialog.mx8-mini-action .mx8-supplier-option input{width:18px!important;height:18px!important;min-height:0!important;accent-color:#737773;margin:0;flex:none}
+@media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action[open]{margin:auto auto max(12px,env(safe-area-inset-bottom))!important;max-height:calc(100dvh - 24px - env(safe-area-inset-bottom))!important}}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta name="montx-release" content="7.6-master-modernization">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MontX Nexus | Income & Expenses</title>
+<link href="assets/vendor/bootstrap-5.3.6.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="assets/css/style.css?v=7.6-master-modernization" rel="stylesheet">
+<link rel="stylesheet" data-mx7-route-css href="assets/css/route-expenses.css?v=7.6-master-modernization">
+<link href="assets/css/haven.css?v=7.6-master-modernization" rel="stylesheet">
+<link rel="preload" as="script" href="assets/js/expenses.js?v=7.6-master-modernization">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('montx-theme')||'light'}catch{}</script>
+<link rel="icon" href="assets/img/favicon.png" type="image/png"><link rel="stylesheet" href="assets/css/turbo-core.css?v=7.6-master-modernization">
+
+
+
+<link rel="stylesheet" href="assets/css/turbo-ui.css?v=7.6-master-modernization">
+
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111214"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="assets/img/pwa-192.png">
+<link rel="stylesheet" href="assets/css/corbel-fluid.css?v=7.6-master-modernization"></head>
+<body data-mx67-page="expenses" class="montx-locked montx-loading">
+<div class="mx-infinity-loader" role="status" aria-label="Loading workspace"><svg viewBox="0 0 110 64" width="110" height="64" aria-hidden="true" focusable="false"><path class="mx-infinity-track" d="M55 32 C18 -26 -13 60 23 55 C37 55 43 44 55 32 C92 -26 123 60 87 55 C73 55 67 44 55 32" pathLength="100"/><path class="mx-infinity-flow" d="M55 32 C18 -26 -13 60 23 55 C37 55 43 44 55 32 C92 -26 123 60 87 55 C73 55 67 44 55 32" pathLength="100"/></svg></div><script>(function(){setTimeout(function(){if(window.MontXStartupStarted||!document.body.classList.contains('montx-loading')||document.querySelector('.mx-boot-error'))return;var b=document.createElement('section');b.className='mx-boot-error';b.id='mx-shell-stalled';var h=document.createElement('h2');h.textContent='Workspace files are taking too long';var p=document.createElement('p');p.textContent='Startup scripts did not finish loading [SHELL_START]. Reload this page. Your saved company and pending records have not been cleared.';var a=document.createElement('button');a.type='button';a.textContent='Reload workspace';a.onclick=function(){location.reload()};b.appendChild(h);b.appendChild(p);b.appendChild(a);document.body.appendChild(b);document.body.classList.remove('montx-loading');},25000);})();</script><div class="glow glow-a"></div><div class="glow glow-b"></div><div class="layout">
+<div class="mx-sidebar-rail"><aside class="sidebar glass" id="sidebar">
+<a class="brand" href="index.html" aria-label="MontX Nexus home"><img class="mx-brand-logo" src="assets/img/montx-logo.webp" alt="MontX Nexus"></a>
+<div class="nav-label">WORKSPACE</div><nav class="nav flex-column" aria-label="Workspace navigation">
+<a class="nav-link" href="index.html"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Overview</span></a>
+<a class="nav-link" href="sites.html"><i class="bi bi-building" aria-hidden="true"></i><span>Projects & Sites</span></a>
+<a class="nav-link" href="vendors.html"><i class="bi bi-people" aria-hidden="true"></i><span>Vendors</span></a>
+<a class="nav-link" href="attendance.html"><i class="bi bi-person-workspace" aria-hidden="true"></i><span>Labour & Attendance</span></a>
+<a class="nav-link" href="salary.html"><i class="bi bi-wallet2" aria-hidden="true"></i><span>Salary & Payments</span></a>
+<a class="nav-link" href="payments.html"><i class="bi bi-kanban" aria-hidden="true"></i><span>Payment Queue</span></a>
+<a class="nav-link" href="inventory.html"><i class="bi bi-box-seam" aria-hidden="true"></i><span>Inventory</span></a>
+<a class="nav-link" href="material-inward.html"><i class="bi bi-truck" aria-hidden="true"></i><span>Material Inward</span></a>
+<a class="nav-link active" href="expenses.html" aria-current="page"><i class="bi bi-receipt" aria-hidden="true"></i><span>Expenses</span></a>
+<a class="nav-link" href="machinery.html"><i class="bi bi-truck" aria-hidden="true"></i><span>JCB &amp; Tractor</span></a>
+<a class="nav-link" href="contacts.html"><i class="bi bi-person-lines-fill" aria-hidden="true"></i><span>Daily Contacts</span></a>
+<a class="nav-link" href="data.html"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Data & Backup</span></a>
+  <a class="nav-link" href="permissions.html"><i class="bi bi-shield-lock" aria-hidden="true"></i><span>User Permissions</span></a>
+</nav><div class="sidebar-bottom"><div class="user"><span>MX</span><div><b>MontX Admin</b><small>Master workspace</small></div><i class="bi bi-three-dots" aria-hidden="true"></i></div></div>
+</aside></div>
+<main class="main"><header class="topbar"><div class="crumb">Workspace <i class="bi bi-chevron-right"></i> <b>Income & Expenses</b></div><div class="top-actions"><span class="live"><i></i> WORKSPACE</span><button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button><span class="mini-avatar">MX</span></div></header>
+<div class="page-head"><div><div class="eyebrow">SITE CASH FLOW <span></span> INCOME & EXPENSE REGISTER</div><h1>Income & Expenses<span>.</span></h1><p>Track money received and money spent by project, site and date.</p></div><button class="btn btn-primary" id="addEntry" data-bs-toggle="modal" data-bs-target="#entryModal"><i class="bi bi-plus-lg"></i> Add entry</button></div>
+<section class="metrics">
+<article class="metric glass"><div class="metric-head">Total income</div><strong id="totalIncome">₹0.00</strong><small>Money received in this view</small></article>
+<article class="metric glass"><div class="metric-head">Total expenses</div><strong id="totalExpense">₹0.00</strong><small>Money spent in this view</small></article>
+<article class="metric glass"><div class="metric-head">Net balance</div><strong id="netBalance">₹0.00</strong><small>Income minus expenses</small></article>
+<article class="metric glass"><div class="metric-head">Total entries</div><strong id="entryCount">0</strong><small id="resultSummary">Income and expense records</small></article>
+</section>
+<div class="expense-tools"><input class="form-control wide" id="searchEntry" type="search" placeholder="Search description, client, payee or reference..." aria-label="Search entries"><input class="form-control" id="dateFrom" type="date" aria-label="Date from"><input class="form-control" id="dateTo" type="date" aria-label="Date to"><select class="form-select" id="siteFilter" aria-label="Filter by site"><option value="all">All sites</option><option value="__general">General / Office</option></select><select class="form-select" id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option></select><button class="btn btn-outline-soft" id="clearFilters" type="button"><i class="bi bi-x-circle"></i> Clear</button></div>
+<section class="glass expense-panel"><div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-3"><div><h2 class="section-title mb-1" style="font-size:14px;font-weight:800">Income & expense history</h2><p class="hint mb-0" id="resultSummaryLabel">Totals update with the selected filters.</p></div><button class="btn btn-primary btn-sm" id="exportEntryPdf" type="button"><i class="bi bi-file-earmark-pdf me-1"></i> Print / Save PDF</button></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Type</th><th>Site</th><th>Category</th><th>Description</th><th>Received from / Payee</th><th>Mode</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="entryRows"></tbody></table></div></section>
+<footer>© 2026 MontX Nexus <span><i class="bi bi-shield-check"></i> Company workspace</span></footer></main></div>
+<div class="modal fade" id="entryModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><form id="entryForm"><div class="modal-header"><h5 class="modal-title" id="entryModalTitle">Add expense</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><input type="hidden" id="entryId"><div class="row g-3">
+<div class="col-md-4"><label class="form-label" for="entryType">Entry type *</label><select class="form-select" id="entryType" required><option value="expense">Expense</option><option value="income">Income</option></select></div>
+<div class="col-md-4"><label class="form-label" for="entryDate">Date *</label><input class="form-control" id="entryDate" type="date" required></div>
+<div class="col-md-4"><label class="form-label" for="entrySite">Site / Project</label><select class="form-select" id="entrySite"><option value="">General / Office</option></select></div>
+<div class="col-md-4"><label class="form-label" for="entryCategory">Category *</label><select class="form-select" id="entryCategory" required></select></div>
+<div class="col-md-8"><label class="form-label" for="entryDescription">Description *</label><input class="form-control" id="entryDescription" maxlength="140" required placeholder="Describe the income or expense"></div>
+<div class="col-md-4"><label class="form-label" for="entryAmount">Amount (₹) *</label><input class="form-control" id="entryAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div>
+<div class="col-md-6"><label class="form-label" id="entryPayeeLabel" for="entryPayee">Payee / Supplier</label><input class="form-control" id="entryPayee" maxlength="100" placeholder="Supplier or client"></div>
+<div class="col-md-6"><label class="form-label" id="entryModeLabel" for="entryMode">Payment mode</label><select class="form-select" id="entryMode"><option>Cash</option><option>UPI / GPay</option><option>Bank Transfer</option><option>Cheque</option><option>Credit / Due</option><option>Other</option></select></div>
+<div class="col-md-6"><label class="form-label" for="entryReference">Bill / Receipt reference (optional)</label><input class="form-control" id="entryReference" maxlength="80" placeholder="Invoice, receipt or voucher number"></div>
+<div class="col-md-6"><label class="form-label" for="entryNotes">Notes (optional)</label><input class="form-control" id="entryNotes" maxlength="180" placeholder="Additional details"></div>
+</div><p class="hint mt-3 mb-0" id="entryHint">Record project spending. Labour attendance earnings are calculated separately.</p></div><div class="modal-footer"><button type="button" class="btn btn-outline-soft" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" id="saveEntry">Save expense</button></div></form></div></div></div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="noticeToast" class="toast glass" role="status"><div class="toast-body" id="toastMessage" style="font-size:11px;color:var(--text)">Saved</div></div></div>
+<script defer src="assets/js/turbo-start.js?v=7.6-master-modernization"></script>
+<script defer src="assets/vendor/bootstrap-5.3.6.bundle.min.js"></script><script defer src="assets/js/turbo-reports.js?v=7.6-master-modernization"></script><script defer src="assets/js/turbo-runtime.js?v=7.6-master-modernization"></script><script defer src="assets/js/router.js?v=7.6-master-modernization"></script><script defer src="assets/js/app.js?v=7.6-master-modernization"></script><script type="text/montx" src="assets/js/expenses.js?v=7.6-master-modernization"></script>
+<script defer src="assets/js/turbo-ui.js?v=7.6-master-modernization"></script>
+</body></html>

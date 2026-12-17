@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta name="montx-release" content="7.6-master-modernization">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MontX Nexus | Inventory</title>
+  <link href="assets/vendor/bootstrap-5.3.6.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="assets/css/style.css?v=7.6-master-modernization" rel="stylesheet">
+  <link rel="stylesheet" data-mx7-route-css href="assets/css/route-inventory.css?v=7.6-master-modernization">
+<link href="assets/css/haven.css?v=7.6-master-modernization" rel="stylesheet">
+<link rel="preload" as="script" href="assets/js/inventory.js?v=7.6-master-modernization">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('montx-theme')||'light'}catch{}</script>
+<link rel="icon" href="assets/img/favicon.png" type="image/png"><link rel="stylesheet" href="assets/css/turbo-core.css?v=7.6-master-modernization">
+
+
+
+<link rel="stylesheet" href="assets/css/turbo-ui.css?v=7.6-master-modernization">
+
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111214"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="assets/img/pwa-192.png">
+<link rel="stylesheet" href="assets/css/corbel-fluid.css?v=7.6-master-modernization"></head>
+<body data-mx67-page="inventory" class="montx-locked montx-loading">
+<div class="mx-infinity-loader" role="status" aria-label="Loading workspace"><svg viewBox="0 0 110 64" width="110" height="64" aria-hidden="true" focusable="false"><path class="mx-infinity-track" d="M55 32 C18 -26 -13 60 23 55 C37 55 43 44 55 32 C92 -26 123 60 87 55 C73 55 67 44 55 32" pathLength="100"/><path class="mx-infinity-flow" d="M55 32 C18 -26 -13 60 23 55 C37 55 43 44 55 32 C92 -26 123 60 87 55 C73 55 67 44 55 32" pathLength="100"/></svg></div><script>(function(){setTimeout(function(){if(window.MontXStartupStarted||!document.body.classList.contains('montx-loading')||document.querySelector('.mx-boot-error'))return;var b=document.createElement('section');b.className='mx-boot-error';b.id='mx-shell-stalled';var h=document.createElement('h2');h.textContent='Workspace files are taking too long';var p=document.createElement('p');p.textContent='Startup scripts did not finish loading [SHELL_START]. Reload this page. Your saved company and pending records have not been cleared.';var a=document.createElement('button');a.type='button';a.textContent='Reload workspace';a.onclick=function(){location.reload()};b.appendChild(h);b.appendChild(p);b.appendChild(a);document.body.appendChild(b);document.body.classList.remove('montx-loading');},25000);})();</script>
+<div class="glow glow-a"></div><div class="glow glow-b"></div>
+<div class="layout">
+  <div class="mx-sidebar-rail"><aside class="sidebar glass" id="sidebar">
+  <a class="brand" href="index.html" aria-label="MontX Nexus home"><img class="mx-brand-logo" src="assets/img/montx-logo.webp" alt="MontX Nexus"></a>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav flex-column" aria-label="Workspace navigation">
+    <a class="nav-link" href="index.html"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Overview</span></a>
+<a class="nav-link" href="sites.html"><i class="bi bi-building" aria-hidden="true"></i><span>Projects & Sites</span></a>
+<a class="nav-link" href="vendors.html"><i class="bi bi-people" aria-hidden="true"></i><span>Vendors</span></a>
+<a class="nav-link" href="attendance.html"><i class="bi bi-person-workspace" aria-hidden="true"></i><span>Labour & Attendance</span></a>
+<a class="nav-link" href="salary.html"><i class="bi bi-wallet2" aria-hidden="true"></i><span>Salary & Payments</span></a>
+<a class="nav-link" href="payments.html"><i class="bi bi-kanban" aria-hidden="true"></i><span>Payment Queue</span></a>
+<a class="nav-link active" href="inventory.html" aria-current="page"><i class="bi bi-box-seam" aria-hidden="true"></i><span>Inventory</span></a>
+<a class="nav-link" href="material-inward.html"><i class="bi bi-truck" aria-hidden="true"></i><span>Material Inward</span></a>
+<a class="nav-link" href="expenses.html"><i class="bi bi-receipt" aria-hidden="true"></i><span>Expenses</span></a>
+<a class="nav-link" href="machinery.html"><i class="bi bi-truck" aria-hidden="true"></i><span>JCB &amp; Tractor</span></a>
+  <a class="nav-link" href="contacts.html"><i class="bi bi-person-lines-fill" aria-hidden="true"></i><span>Daily Contacts</span></a>
+<a class="nav-link" href="data.html"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Data & Backup</span></a>
+  <a class="nav-link" href="permissions.html"><i class="bi bi-shield-lock" aria-hidden="true"></i><span>User Permissions</span></a>
+</nav>
+  <div class="sidebar-bottom">
+    
+    <div class="user"><span>MX</span><div><b>MontX Admin</b><small>Master workspace</small></div><i class="bi bi-three-dots" aria-hidden="true"></i></div>
+  </div>
+</aside></div>
+  <main class="main">
+    <header class="topbar"><div class="crumb">Workspace <i class="bi bi-chevron-right"></i> <b>Inventory</b></div><div class="top-actions"><span class="live"><i></i> WORKSPACE</span><button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button></div></header>
+    <div class="page-head"><div><div class="eyebrow">EQUIPMENT CONTROL</div><h1>Inventory<span>.</span></h1><p>Manage godown and site stock, record movements, and correct location quantities.</p></div><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#itemModal" id="addItem"><i class="bi bi-plus-lg"></i> Add equipment</button></div>
+    <section class="metrics">
+      <article class="metric glass"><div class="metric-head">Equipment types</div><strong id="itemCount">0</strong><small>In equipment catalogue</small></article>
+      <article class="metric glass"><div class="metric-head">Total stock quantity</div><strong id="stockCount">0</strong><small>Across all locations · by unit</small></article>
+      <article class="metric glass"><div class="metric-head">Main godown stock</div><strong id="godownCount">0</strong><small>Separated by unit</small></article>
+      <article class="metric glass"><div class="metric-head">Low stock items</div><strong id="lowCount">0</strong><small>At or below threshold</small></article>
+    </section>
+    <div class="inventory-toolbar">
+      <input class="form-control search-field" type="search" id="search" placeholder="Search equipment name..." aria-label="Search equipment">
+      <select class="form-select" id="siteFilter" aria-label="Filter location"><option value="all">All locations</option><option value="godown">Main Godown</option></select>
+      <input class="form-control" type="date" id="dateFrom" aria-label="Movement date from" title="Movement date from">
+      <input class="form-control" type="date" id="dateTo" aria-label="Movement date to" title="Movement date to">
+      <button class="btn btn-outline-soft" id="clearFilters" type="button"><i class="bi bi-x-circle"></i> Clear</button>
+    </div>
+    <section class="glass inventory-panel">
+      <div class="panel-heading"><div><h2 class="section-title">Equipment stock by location</h2><p class="section-subtitle">Click the pencil beside any quantity to edit that equipment's stock at the selected location.</p></div><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#moveModal"><i class="bi bi-arrow-left-right"></i> Stock movement</button></div>
+      <div class="table-wrap"><table class="inventory-table"><thead><tr><th>Equipment</th><th>Unit</th><th>Main godown</th><th>Site stock details</th><th>Total</th><th>Stock status</th><th>Action</th></tr></thead><tbody id="stockRows"></tbody></table></div>
+    </section>
+    <section class="glass inventory-panel">
+      <div class="panel-heading"><div><h2 class="section-title">Stock movement history</h2><p class="section-subtitle" id="movementSummary">Showing the latest stock movements.</p></div><span class="muted-note">Date filters above apply here</span></div>
+      <div class="table-wrap"><table class="inventory-table"><thead><tr><th>Date</th><th>Equipment</th><th>Movement</th><th>From</th><th>To</th><th>Quantity</th><th>Notes</th></tr></thead><tbody id="movementRows"></tbody></table></div>
+    </section>
+    <footer>© 2026 MontX Nexus <span>Equipment workspace</span></footer>
+  </main>
+</div>
+
+<div class="modal fade" id="itemModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><form id="itemForm"><div class="modal-header"><h5 class="modal-title" id="itemModalTitle">Add equipment</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body row g-3"><div class="col-12"><label class="form-label" for="itemName">Equipment name *</label><input class="form-control" id="itemName" required maxlength="80" placeholder="e.g. Teka, Chavi, Lazer"></div><div class="col-6"><label class="form-label" for="itemUnit">Unit *</label><select class="form-select" id="itemUnit"><option>Nos</option><option>Set</option><option>Pair</option><option>Bag</option><option>Kg</option><option>Ton</option><option>Meter</option><option>Sq.ft</option><option>Other</option></select></div><div class="col-6"><label class="form-label" for="itemMin">Low stock threshold</label><input class="form-control" type="number" id="itemMin" min="0" step=".01" value="0"></div></div><div class="modal-footer"><button type="button" class="btn btn-outline-soft" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary">Save equipment</button></div></form></div></div></div>
+
+<div class="modal fade" id="moveModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><form id="moveForm"><div class="modal-header"><h5 class="modal-title">Stock movement</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body row g-3"><div class="col-6"><label class="form-label" for="moveDate">Date *</label><input type="date" class="form-control" id="moveDate" required></div><div class="col-6"><label class="form-label" for="moveType">Movement *</label><select class="form-select" id="moveType"><option value="receipt">Purchase / Receive</option><option value="issue">Issue / Remove</option><option value="transfer">Transfer between locations</option></select></div><div class="col-12"><label class="form-label" for="moveItem">Equipment *</label><select class="form-select" id="moveItem" required></select></div><div class="col-6"><label class="form-label" for="moveFrom">From location</label><select class="form-select" id="moveFrom"></select></div><div class="col-6"><label class="form-label" for="moveTo">To location</label><select class="form-select" id="moveTo"></select></div><div class="col-6"><label class="form-label" for="moveQty">Quantity *</label><input type="number" min=".01" step=".01" class="form-control" id="moveQty" required></div><div class="col-6"><label class="form-label" for="moveNotes">Reference / notes</label><input class="form-control" id="moveNotes" maxlength="180"></div><div class="col-12 muted-note">Receipts add stock to the destination. Issues subtract from the source. Transfers deduct from one location and add the same quantity to another. Stock cannot go negative.</div></div><div class="modal-footer"><button type="button" class="btn btn-outline-soft" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary">Save movement</button></div></form></div></div></div>
+
+<div class="modal fade" id="adjustModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><form id="adjustForm"><div class="modal-header"><h5 class="modal-title">Edit equipment stock</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body row g-3"><input type="hidden" id="adjustItemId"><input type="hidden" id="adjustLocationId"><div class="col-12"><div class="muted-note">Equipment</div><strong id="adjustMaterialName">-</strong><div class="muted-note mt-2">Location</div><strong id="adjustLocationName">-</strong></div><div class="col-6"><label class="form-label" for="adjustCurrent">Current quantity</label><input class="form-control" id="adjustCurrent" readonly></div><div class="col-6"><label class="form-label" for="adjustNew">Correct quantity *</label><input class="form-control" type="number" id="adjustNew" min="0" step=".01" required></div><div class="col-6"><label class="form-label" for="adjustDate">Adjustment date *</label><input class="form-control" type="date" id="adjustDate" required></div><div class="col-6"><label class="form-label" for="adjustReason">Reason / notes *</label><input class="form-control" id="adjustReason" maxlength="180" required placeholder="Physical stock correction"></div><div class="col-12 muted-note">This saves a stock adjustment in the movement history. It does not erase previous entries.</div></div><div class="modal-footer"><button type="button" class="btn btn-outline-soft" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary">Save adjustment</button></div></form></div></div></div>
+<script defer src="assets/js/turbo-start.js?v=7.6-master-modernization"></script>
+<script defer src="assets/vendor/bootstrap-5.3.6.bundle.min.js"></script><script defer src="assets/js/turbo-runtime.js?v=7.6-master-modernization"></script><script defer src="assets/js/router.js?v=7.6-master-modernization"></script><script defer src="assets/js/turbo-reports.js?v=7.6-master-modernization"></script><script defer src="assets/js/app.js?v=7.6-master-modernization"></script><script type="text/montx" src="assets/js/inventory.js?v=7.6-master-modernization"></script>
+<script defer src="assets/js/turbo-ui.js?v=7.6-master-modernization"></script>
+</body></html>

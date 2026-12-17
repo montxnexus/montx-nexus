@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta name="montx-release" content="7.6-master-modernization">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MontX Nexus | Construction Management</title>
+<link href="assets/vendor/bootstrap-5.3.6.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="assets/css/style.css?v=7.6-master-modernization" rel="stylesheet">
+<link href="assets/css/haven.css?v=7.6-master-modernization" rel="stylesheet">
+<link rel="preload" as="script" href="assets/js/overview.js?v=7.6-master-modernization">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('montx-theme')||'light'}catch{}</script>
+<link rel="icon" href="assets/img/favicon.png" type="image/png"><link rel="stylesheet" href="assets/css/turbo-core.css?v=7.6-master-modernization">
+
+
+
+<link rel="stylesheet" href="assets/css/turbo-ui.css?v=7.6-master-modernization">
+
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111214"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="assets/img/pwa-192.png">
+<link rel="stylesheet" href="assets/css/corbel-fluid.css?v=7.6-master-modernization"></head>
+<body data-mx67-page="index" class="montx-locked montx-loading haven-overview">
+<div class="mx-infinity-loader" role="status" aria-label="Loading workspace"><svg viewBox="0 0 110 64" width="110" height="64" aria-hidden="true" focusable="false"><path class="mx-infinity-track" d="M55 32 C18 -26 -13 60 23 55 C37 55 43 44 55 32 C92 -26 123 60 87 55 C73 55 67 44 55 32" pathLength="100"/><path class="mx-infinity-flow" d="M55 32 C18 -26 -13 60 23 55 C37 55 43 44 55 32 C92 -26 123 60 87 55 C73 55 67 44 55 32" pathLength="100"/></svg></div><script>(function(){setTimeout(function(){if(window.MontXStartupStarted||!document.body.classList.contains('montx-loading')||document.querySelector('.mx-boot-error'))return;var b=document.createElement('section');b.className='mx-boot-error';b.id='mx-shell-stalled';var h=document.createElement('h2');h.textContent='Workspace files are taking too long';var p=document.createElement('p');p.textContent='Startup scripts did not finish loading [SHELL_START]. Reload this page. Your saved company and pending records have not been cleared.';var a=document.createElement('button');a.type='button';a.textContent='Reload workspace';a.onclick=function(){location.reload()};b.appendChild(h);b.appendChild(p);b.appendChild(a);document.body.appendChild(b);document.body.classList.remove('montx-loading');},25000);})();</script>
+<div class="glow glow-a"></div><div class="glow glow-b"></div>
+<div class="layout">
+<div class="mx-sidebar-rail"><aside class="sidebar glass" id="sidebar">
+  <a class="brand" href="index.html" aria-label="MontX Nexus home"><img class="mx-brand-logo" src="assets/img/montx-logo.webp" alt="MontX Nexus"></a>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav flex-column" aria-label="Workspace navigation">
+    <a class="nav-link active" href="index.html" aria-current="page"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Overview</span></a>
+<a class="nav-link" href="sites.html"><i class="bi bi-building" aria-hidden="true"></i><span>Projects &amp; Sites</span></a>
+<a class="nav-link" href="vendors.html"><i class="bi bi-people" aria-hidden="true"></i><span>Vendors</span></a>
+<a class="nav-link" href="attendance.html"><i class="bi bi-person-workspace" aria-hidden="true"></i><span>Labour &amp; Attendance</span></a>
+<a class="nav-link" href="salary.html"><i class="bi bi-wallet2" aria-hidden="true"></i><span>Salary &amp; Payments</span></a>
+<a class="nav-link" href="payments.html"><i class="bi bi-kanban" aria-hidden="true"></i><span>Payment Queue</span></a>
+<a class="nav-link" href="inventory.html"><i class="bi bi-box-seam" aria-hidden="true"></i><span>Inventory</span></a>
+<a class="nav-link" href="material-inward.html"><i class="bi bi-truck" aria-hidden="true"></i><span>Material Inward</span></a>
+<a class="nav-link" href="expenses.html"><i class="bi bi-receipt" aria-hidden="true"></i><span>Expenses</span></a>
+<a class="nav-link" href="machinery.html"><i class="bi bi-truck" aria-hidden="true"></i><span>JCB &amp; Tractor</span></a>
+  <a class="nav-link" href="contacts.html"><i class="bi bi-person-lines-fill" aria-hidden="true"></i><span>Daily Contacts</span></a>
+<a class="nav-link" href="data.html"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Data &amp; Backup</span></a>
+  <a class="nav-link" href="permissions.html"><i class="bi bi-shield-lock" aria-hidden="true"></i><span>User Permissions</span></a>
+</nav>
+  <div class="sidebar-bottom">
+    
+    <div class="user"><span>MX</span><div><b>MontX Admin</b><small>Master workspace</small></div><i class="bi bi-three-dots" aria-hidden="true"></i></div>
+  </div>
+</aside></div>
+<main class="main">
+<header class="topbar"><div class="crumb">Workspace <i class="bi bi-chevron-right"></i> <b>Overview</b></div>
+<div class="top-actions"><span class="live"><i></i> WORKSPACE</span><button class="icon-btn"><i class="bi bi-bell"></i></button><button class="icon-btn" id="themeToggle"><i class="bi bi-moon-stars"></i></button><span class="mini-avatar">MX</span></div></header>
+<section class="welcome"><div><div class="eyebrow">MASTER WORKSPACE <span></span> <time id="overviewDate"></time></div><h1 id="overviewGreeting">Good morning<span>.</span></h1><p>Your construction operations at a glance.</p></div><div class="quick-actions"><a class="btn btn-outline-soft" href="attendance.html"><i class="bi bi-person-plus"></i> Add attendance</a><a class="btn btn-outline-soft" href="expenses.html"><i class="bi bi-plus-lg"></i> Add income / expense</a><a class="btn btn-outline-soft" href="material-inward.html"><i class="bi bi-truck"></i> Material inward</a><a class="btn btn-outline-soft" href="machinery.html"><i class="bi bi-truck"></i> Machinery attendance</a><a class="btn btn-outline-soft" href="payments.html"><i class="bi bi-wallet2"></i> Payment queue</a></div></section>
+<div class="mx-overview-filters"><label>Site<select id="overviewSite" class="form-select"><option value="">All sites</option></select></label><label>Reporting month<input id="overviewMonth" type="month" class="form-control"></label></div><section class="mx42-kpis" aria-label="Workspace metrics">
+<article class="mx42-kpi tone0"><div class="mx42-label">Monthly booked charges<i class="bi bi-wallet2" aria-hidden="true"></i></div><strong id="metricMonthlyCost">—</strong><small id="metricMonthlyCostMeta">Reporting month</small><div class="mx42-mini" id="metricMonthlyCostMini"></div></article><article class="mx42-kpi tone1"><div class="mx42-label">Pending payments<i class="bi bi-hourglass-split" aria-hidden="true"></i></div><strong id="metricPending">—</strong><small id="metricPendingMeta">Outstanding bills</small><div class="mx42-mini" id="metricPendingMini"></div></article><article class="mx42-kpi tone2"><div class="mx42-label">Total projects<i class="bi bi-buildings" aria-hidden="true"></i></div><strong id="metricProjects">—</strong><small id="metricProjectsMeta">Active sites</small><div class="mx42-mini" id="metricProjectsMini"></div></article><article class="mx42-kpi tone3"><div class="mx42-label">Today's workdays<i class="bi bi-people" aria-hidden="true"></i></div><strong id="metricWorkforce">—</strong><small id="metricWorkforceMeta">Karigar + Majur</small><div class="mx42-mini" id="metricWorkforceMini"></div></article></section><section id="mxFinalCharts" class="mx-final-charts" aria-label="Workspace charts"></section><section class="mx42-machines"><article><span>JCB hours</span><strong id="metricJcb">—</strong></article><article><span>Tractor-days</span><strong id="metricTractor">—</strong></article><a id="mx753PaymentLink" href="payments.html" hidden>Payment details →</a></section><section class="mx753-overview-panels"><article class="glass mx753-workforce-panel"><h2>Today's workdays</h2><div class="mx753-workforce-total"><span>Workers</span><strong id="mx753WorkerTotal">—</strong></div><div class="mx753-workforce-track" id="mx753WorkerTrack" role="img" aria-label="Workforce breakdown unavailable"><i id="mx753KarigarBar"></i><i id="mx753MajurBar"></i></div><div class="mx-overview-line"><span>Karigar</span><strong id="mx753KarigarCount">—</strong></div><div class="mx-overview-line"><span>Majur</span><strong id="mx753MajurCount">—</strong></div></article><article class="glass mx753-attention-panel"><h2>Needs attention</h2><div id="mx753AttentionLinks"></div></article></section><section class="mx-overview-extra"><article class="glass"><h2>Monthly material received</h2><div id="overviewMaterials"></div></article><article class="glass"><h2>Payment summary</h2><div id="overviewPayment" class="mx-overview-payment"></div><p class="mx-overview-help">Monthly bills and outstanding balances; manual queue excluded.</p></article><article class="glass"><h2>Cost breakdown</h2><div id="overviewCosts"></div><p class="mx-overview-help">Income and expense register shown separately to avoid double-counting payments or material purchases.</p></article><article class="glass"><h2>Operational alerts</h2><div id="overviewAlerts"></div><p id="overviewBackup" class="mx-overview-backup"></p></article></section>
+<section class="lower">
+<article class="glass chart-card"><div class="section-head"><div><label>FINANCIAL OVERVIEW</label><h2>Income & booked charges</h2></div><span class="pill" id="cashflowPeriod">This year</span></div><div class="legend"><span>Income</span><span>Booked charges</span></div><div class="chart-wrap"><canvas id="cashflowChart"></canvas></div></article>
+<article class="glass activity"><div class="section-head"><div><label>LIVE FEED</label><h2>Recent activity</h2></div><i class="bi bi-three-dots"></i></div>
+<div id="recentActivityList"><div class="empty-state">Loading recent activity…</div></div></article>
+</section>
+<section class="glass sites"><div class="section-head"><div><label>PROJECT TRACKER</label><h2>Active sites</h2></div><a href="sites.html">View all sites →</a></div>
+<div id="overviewSiteRows" class="mx43-sites">Loading sites…</div></section>
+<footer>© 2026 MontX Nexus <span><i class="bi bi-shield-check"></i> Workspace protected</span></footer>
+</main></div>
+<script defer src="assets/js/turbo-start.js?v=7.6-master-modernization"></script>
+<script defer src="assets/vendor/bootstrap-5.3.6.bundle.min.js"></script><script defer src="assets/js/turbo-runtime.js?v=7.6-master-modernization"></script><script defer src="assets/js/router.js?v=7.6-master-modernization"></script><script defer src="assets/js/turbo-reports.js?v=7.6-master-modernization"></script><script defer src="assets/js/app.js?v=7.6-master-modernization"></script><script type="text/montx" src="assets/js/overview.js?v=7.6-master-modernization"></script>
+<script defer src="assets/js/turbo-ui.js?v=7.6-master-modernization"></script>
+</body></html>

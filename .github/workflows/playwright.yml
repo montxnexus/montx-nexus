@@ -29,7 +29,9 @@ jobs:
         run: |
           npm install --no-save --package-lock=false @playwright/test@1.58.2
       - name: Validate navigation JavaScript syntax
-        run: node --check assets/js/router.js
+        run: |
+          node --check assets/js/router.js
+          node --check assets/js/turbo-ui.js
       - name: Verify Cloudflare static build
         run: |
           node scripts/build-site.mjs

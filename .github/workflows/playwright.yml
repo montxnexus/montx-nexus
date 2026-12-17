@@ -28,6 +28,12 @@ jobs:
       - name: Install Playwright
         run: |
           npm install --no-save --package-lock=false @playwright/test@1.58.2
+      - name: Verify Cloudflare static build
+        run: |
+          node scripts/build-site.mjs
+          test -f dist/index.html
+          test -f dist/assets/css/style.css
+          test -f dist/assets/js/app.js
       - name: Run browser audit
         run: npx playwright test
       - name: Upload screenshots and reports

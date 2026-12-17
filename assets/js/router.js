@@ -92,7 +92,7 @@ async function go(input,{pop=false}={}){
     const prior=el.getAnimations().filter(a=>a.effect?.target===el);
     prior.forEach(a=>a.cancel());
     el.animate([{opacity:0.18,transform:'translate3d(0,'+dy+'px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],
-      {duration,delay,easing:ease,fill:'none'});
+      {duration,delay,easing:ease,fill:'backwards'});
    };
    headings.forEach(el=>reveal(el,90,340,9));
    cards.forEach((el,i)=>reveal(el,220+Math.min(i,5)*105,690,12));

@@ -32,6 +32,9 @@ jobs:
         run: |
           node --check assets/js/router.js
           node --check assets/js/turbo-ui.js
+          node --check assets/js/turbo-runtime.js
+          node --check assets/js/app.js
+          node --check sw.js
       - name: Verify Cloudflare static build
         run: |
           node scripts/build-site.mjs

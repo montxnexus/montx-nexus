@@ -28,6 +28,8 @@ jobs:
       - name: Install Playwright
         run: |
           npm install --no-save --package-lock=false @playwright/test@1.58.2
+      - name: Validate navigation JavaScript syntax
+        run: node --check assets/js/router.js
       - name: Verify Cloudflare static build
         run: |
           node scripts/build-site.mjs

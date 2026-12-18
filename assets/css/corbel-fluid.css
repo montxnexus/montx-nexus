@@ -333,3 +333,8 @@ html body dialog#mx7Dialog.mx-oneflow.mx8-smartflow[open]{height:auto!important;
 html body #mx7Dialog.mx-oneflow>[data-oneflow-header]{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:0!important}
 html body #mx7Dialog.mx-oneflow>[data-oneflow-body]{height:auto!important;min-height:0!important;block-size:auto!important;min-block-size:0!important;flex:0 1 auto!important}
 html body #mx7Dialog.mx-oneflow [hidden]{display:none!important}
+
+/* V17: stable shell geometry for both launcher and action views. */
+@media(min-width:769px){html body dialog#mx7Dialog.mx-oneflow:is(.mx71-quick-dialog,.mx8-smartflow)[open]{position:fixed!important;inset:16px 16px auto auto!important;margin:0!important;transform:none!important;width:min(350px,calc(100vw - 32px))!important;min-height:0!important;height:auto!important;block-size:auto!important;max-height:calc(100dvh - 32px)!important;display:block!important;animation:none!important}}
+html body dialog#mx7Dialog.mx-oneflow:is(.mx71-quick-dialog,.mx8-smartflow)[open]::backdrop{background:rgba(0,0,0,.35)!important;animation:none!important;backdrop-filter:blur(2px)}
+html body #mx7Dialog.mx-oneflow>[data-oneflow-header]{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:8px!important}

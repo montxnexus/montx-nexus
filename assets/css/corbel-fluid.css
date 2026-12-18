@@ -357,3 +357,12 @@ html body dialog#mx7Dialog.mx7-dialog.mx-oneflow[open]:not([data-mx-fullscreen])
  border-radius:18px 18px 0 0!important;padding-bottom:max(12px,env(safe-area-inset-bottom))!important;align-self:end!important;
  }
 }
+
+/* Quick Request: compact content, one header and no empty footer. */
+html body dialog#mx7Dialog.mx-oneflow.mx-smart-request[open] > [data-oneflow-header]{min-height:44px!important;height:auto!important;padding:0!important;margin:0 0 8px!important;gap:8px!important;align-items:center!important}
+html body dialog#mx7Dialog.mx-oneflow.mx-smart-request[open] > [data-oneflow-header] .mx71-quick-close{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+html body dialog#mx7Dialog.mx-oneflow.mx-smart-request[open] .mx71-quick-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;padding:0!important;margin:0!important}
+html body dialog#mx7Dialog.mx-oneflow.mx-smart-request[open] .mx71-quick-tile{min-width:0!important;min-height:68px!important;height:auto!important;padding:8px 4px!important;gap:4px!important;border-radius:12px!important;white-space:normal!important}
+html body dialog#mx7Dialog.mx-oneflow.mx-smart-request[open] :is(.mx7-status,.mx76-action-footer):empty{display:none!important}
+html body dialog#mx7Dialog.mx-oneflow.mx-smart-request[open] > [data-oneflow-body]{padding:0!important;margin:0!important;min-width:0!important;overflow:visible!important}
+@media(min-width:769px){html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx-smart-request[open]{width:min(340px,calc(100vw - 24px))!important;max-width:340px!important;border-radius:16px!important}}

@@ -218,8 +218,7 @@ dialog.mx8-mini-action{box-sizing:border-box;width:min(390px,calc(100vw - 24px))
 /* Material request dialogs: explicit desktop/mobile cascade boundary. */
 html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action[open]{
  width:min(370px,calc(100vw - 24px))!important;max-width:min(370px,calc(100vw - 24px))!important;min-width:0!important;
- height:auto!important;min-height:0!important;max-height:calc(100dvh - 32px)!important;
- padding:14px!important;border-radius:20px!important;inset:0!important;margin:auto!important;overflow:auto!important;
+ padding:14px!important;border-radius:20px!important;
 }
 html body #mx7Dialog.mx8-mini-action .mx7-form{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
 html body #mx7Dialog.mx8-mini-action .mx8-mini-actions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)!important;gap:8px!important}
@@ -229,30 +228,26 @@ html body #mx7Dialog.mx8-mini-action .mx8-supplier-list{display:grid;gap:6px;max
 html body #mx7Dialog.mx8-mini-action .mx8-supplier-option{display:flex!important;align-items:center;gap:10px;min-height:44px;padding:8px 10px;border:1px solid var(--border,#8885);border-radius:12px;cursor:pointer}
 html body #mx7Dialog.mx8-mini-action .mx8-supplier-option:has(input:checked){background:rgba(128,128,128,.13);border-color:currentColor}
 html body #mx7Dialog.mx8-mini-action .mx8-supplier-option input{width:18px!important;height:18px!important;min-height:0!important;accent-color:#737773;margin:0;flex:none}
-@media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action[open]{margin:auto auto max(12px,env(safe-area-inset-bottom))!important;max-height:calc(100dvh - 24px - env(safe-area-inset-bottom))!important}}
+@media(max-width:768px){}
 
 /* Fit native top-layer dialogs to their content, not the available viewport. */
-html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action[open]{
- position:fixed!important;display:block!important;box-sizing:border-box!important;
- height:fit-content!important;block-size:fit-content!important;min-block-size:0!important;
- max-block-size:calc(100dvh - 32px)!important;align-content:start!important;
- inset:0!important;margin:auto!important;overflow-y:auto!important;overflow-x:hidden!important;
+html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action[open]{box-sizing:border-box!important;
 }
 html body dialog#mx7Dialog.mx8-mini-action[open]>div:not(.mx7-row){height:auto!important;min-height:0!important;block-size:auto!important;min-block-size:0!important;align-content:start!important}
 html body #mx7Dialog.mx8-mini-action .mx8-mini-actions button[type="submit"][aria-busy="true"]{background:#303236!important;color:#fff!important;border-color:#303236!important;opacity:.85!important}
-@media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action[open]{inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0!important;margin:0 auto!important;max-block-size:calc(100dvh - 24px - env(safe-area-inset-bottom))!important}}
+@media(max-width:768px){}
 
 /* SmartFlow: compact right-side floating panel, bottom sheet on mobile. */
-html body dialog#mx7Dialog.mx7-dialog.mx8-smartflow[open]{inset:16px 20px auto auto!important;margin:0!important;height:fit-content!important;block-size:fit-content!important;max-height:calc(100dvh - 32px)!important;max-block-size:calc(100dvh - 32px)!important}
+
 html body #mx7Dialog.mx8-smartflow .mx8-mini-actions{grid-template-columns:minmax(0,1fr)!important}
 .mx8-flow-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 12px}
 .mx8-flow-progress span{font-size:10px;text-align:center;border-top:4px solid #8884;padding-top:5px;overflow-wrap:anywhere}
 .mx8-flow-progress span[data-state="done"]{border-color:#648e72}
 .mx8-flow-progress span[data-state="current"]{border-color:var(--text-primary,#555);font-weight:700}
-@media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx8-smartflow[open]{inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0!important;margin:0 auto!important;max-height:calc(100dvh - 24px - env(safe-area-inset-bottom))!important;max-block-size:calc(100dvh - 24px - env(safe-area-inset-bottom))!important}}
+@media(max-width:768px){}
 
 /* Persistent SmartFlow: animate only the stage, never the outer dialog. */
-html body dialog#mx7Dialog.mx7-dialog.mx8-smartflow[open]{animation:none!important;transition:none!important;overscroll-behavior:contain;scrollbar-gutter:stable;}
+html body dialog#mx7Dialog.mx7-dialog.mx8-smartflow[open]{animation:none!important;transition:none!important;overscroll-behavior:contain;}
 html body dialog#mx7Dialog.mx8-smartflow::backdrop{animation:none!important;transition:none!important;}
 .mx8-smartflow .mx8-stage-body{min-width:0;display:grid;gap:8px;}
 .mx8-smartflow .mx8-stage-complete{display:grid;gap:12px;padding:12px 0;}
@@ -260,19 +255,19 @@ html body dialog#mx7Dialog.mx8-smartflow::backdrop{animation:none!important;tran
 .mx8-smartflow .mx8-flow-progress span[data-state="current"]{border-color:#e77b28;}
 
 /* Keep panel geometry fixed while the verified stage changes. */
-html body dialog#mx7Dialog.mx7-dialog.mx8-smartflow[open]{height:min(640px,calc(100dvh - 32px))!important;block-size:min(640px,calc(100dvh - 32px))!important;}
-@media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx8-smartflow[open]{height:min(640px,calc(100dvh - 24px - env(safe-area-inset-bottom)))!important;block-size:min(640px,calc(100dvh - 24px - env(safe-area-inset-bottom)))!important;}}
+
+@media(max-width:768px){}
 
 /* Mobile native modal baseline: bottom anchored, safe-area aware. Desktop unchanged. */
 @media(max-width:768px){
 html body dialog[open]:modal:not([data-mx-fullscreen]){position:fixed!important;inset:auto 0 0 0!important;margin:0 auto!important;box-sizing:border-box!important;max-width:100vw!important;max-height:calc(100dvh - max(12px,env(safe-area-inset-top)))!important;max-block-size:calc(100dvh - max(12px,env(safe-area-inset-top)))!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;overflow-y:auto;overscroll-behavior:contain;padding-bottom:max(16px,env(safe-area-inset-bottom))!important;}
-html body dialog#mx7Dialog.mx7-dialog.mx8-smartflow[open]{inset:auto 0 0 0!important;margin:0 auto!important;}
+
 }
 
 /* Corbel Mini 2.0: shared compact dialog baseline; preserve full-screen opt-outs. */
 @media screen{
 html body dialog[open]:modal:not([data-mx-fullscreen]){box-sizing:border-box;min-height:0;max-height:calc(100dvh - 32px);overscroll-behavior:contain;scroll-padding:12px}
-html body dialog#mx7Dialog.mx7-dialog[open]:not([data-mx-fullscreen]){box-sizing:border-box!important;min-height:0!important;min-block-size:0!important;max-height:calc(100dvh - 32px)!important;max-block-size:calc(100dvh - 32px)!important;padding:12px!important;overflow-y:auto!important;overflow-x:hidden!important;border-radius:16px!important}
+html body dialog#mx7Dialog.mx7-dialog[open]:not([data-mx-fullscreen]){box-sizing:border-box!important;padding:12px!important;border-radius:16px!important}
 html body dialog#mx7Dialog.mx7-dialog[open]:not([data-mx-fullscreen])>.mx7-row{position:sticky;top:0;z-index:3;background:var(--bg-secondary,Canvas);margin:0 0 8px!important;gap:6px!important;align-items:center}
 html body #mx7Dialog .mx7-row h2{font-size:16px!important;line-height:1.3!important;margin:0!important}
 html body #mx7Dialog :is(.mx7-form,.mx-smart-request-form,.mx75-receipt-fields){gap:8px!important}
@@ -286,15 +281,15 @@ html body #mx7Dialog .mx9-load-pair>[hidden]{display:none!important}
 html body #mx7Dialog .mx9-load-controls{display:flex;gap:5px;align-items:center}
 html body #mx7Dialog .mx9-load-controls button{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:10px!important}
 html body #mx7Dialog :is(.mx76-action-footer,.mx8-mini-actions){position:sticky;bottom:0;z-index:2;background:var(--bg-secondary,Canvas);padding:6px 0 0!important;margin:4px 0 0!important}
-html body dialog#mx7Dialog.mx7-dialog.mx8-smartflow[open]{height:fit-content!important;block-size:fit-content!important;width:min(350px,calc(100vw - 24px))!important;max-width:min(350px,calc(100vw - 24px))!important}
+html body dialog#mx7Dialog.mx7-dialog.mx8-smartflow[open]{width:min(350px,calc(100vw - 24px))!important;max-width:min(350px,calc(100vw - 24px))!important}
 html body #mx7Dialog.mx8-smartflow textarea.form-control{height:52px;min-height:52px}
 @media(min-width:769px){
-html body dialog#mx7Dialog.mx7-dialog.mx-smart-request[open]{position:fixed!important;inset:16px 20px auto auto!important;margin:0!important;transform:none!important;width:min(340px,calc(100vw - 32px))!important;max-width:340px!important;height:fit-content!important;block-size:fit-content!important}
+html body dialog#mx7Dialog.mx7-dialog.mx-smart-request[open]{width:min(340px,calc(100vw - 32px))!important;max-width:340px!important}
 html body #mx7Dialog :is(.mx7-form,.mx-smart-request-form) :is(input:not([type=radio]):not([type=checkbox]),select){min-height:36px!important;padding:6px 9px!important}
 html body #mx7Dialog .mx-smart-days button{min-height:34px!important}
 }
 @media(max-width:768px){
-html body dialog#mx7Dialog.mx7-dialog[open]:not([data-mx-fullscreen]){inset:auto 0 0 0!important;margin:0 auto!important;max-height:calc(100dvh - max(12px,env(safe-area-inset-top)))!important;max-block-size:calc(100dvh - max(12px,env(safe-area-inset-top)))!important;border-radius:18px 18px 0 0!important;padding-bottom:max(12px,env(safe-area-inset-bottom))!important}
+html body dialog#mx7Dialog.mx7-dialog[open]:not([data-mx-fullscreen]){border-radius:18px 18px 0 0!important;padding-bottom:max(12px,env(safe-area-inset-bottom))!important}
 html body #mx7Dialog :is(.mx7-form,.mx-smart-request-form) :is(input:not([type=radio]):not([type=checkbox]),select,textarea){font-size:16px!important;min-height:44px!important}
 html body #mx7Dialog .mx-smart-days button{min-height:44px!important}
 }
@@ -302,46 +297,63 @@ html body #mx7Dialog .mx-smart-days button{min-height:44px!important}
 
 /* Corbel master sizing: override fixed legacy SmartFlow block geometry. */
 @media screen{
-html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action.mx8-smartflow[open]:not([data-mx-fullscreen]){height:auto!important;block-size:auto!important;min-height:0!important;min-block-size:0!important;max-height:calc(100dvh - 32px)!important;max-block-size:calc(100dvh - 32px)!important;display:block!important;align-content:start!important}
+
 html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action.mx8-smartflow[open]>div:not(.mx7-row){height:auto!important;block-size:auto!important;min-height:0!important;min-block-size:0!important;flex:none!important}
 html body dialog#mx7Dialog .mx8-stage-body{min-height:0!important;align-content:start!important}
 html body dialog[open]:modal:not([data-mx-fullscreen]) :is(select.form-control,input.form-control,textarea.form-control){border-radius:10px;box-sizing:border-box}
 html body dialog[open]:modal:not([data-mx-fullscreen]) select.form-control{color:var(--text-primary,CanvasText);background-color:var(--bg-secondary,Canvas);color-scheme:inherit}
-@media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action.mx8-smartflow[open]:not([data-mx-fullscreen]){max-height:calc(100dvh - max(12px,env(safe-area-inset-top)))!important;max-block-size:calc(100dvh - max(12px,env(safe-area-inset-top)))!important}}
+@media(max-width:768px){}
 }
 
 html body #mx7Dialog.mx8-mini-action .mx8-supplier-option{justify-content:space-between;min-height:44px;padding:7px 10px;border-radius:10px}
 html body #mx7Dialog.mx8-mini-action .mx8-supplier-option span{flex:1;min-width:0;overflow-wrap:anywhere}
 
 /* V13 compact master requirements and SmartFlow geometry */
-html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action.mx8-smartflow[open]{height:auto!important;block-size:auto!important;min-height:0!important;min-block-size:0!important;max-height:calc(100dvh - 32px)!important;max-block-size:calc(100dvh - 32px)!important;align-self:start!important;justify-self:end!important}
+
 html body #mx7Dialog .mx72-request-group{padding:8px!important;margin:0 0 8px!important;gap:6px!important;border-radius:12px!important}
 html body #mx7Dialog .mx71-requirement{padding:9px!important;margin:4px 0!important;gap:6px!important;border-radius:12px!important;min-height:0!important}
 html body #mx7Dialog .mx71-meta{gap:4px!important;padding:5px 0!important}
 html body #mx7Dialog .mx71-requirement details>summary{padding:5px 0!important;min-height:32px!important}
 html body #mx7Dialog .mx72-group-head{gap:3px!important;margin:0!important}
-@media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action.mx8-smartflow[open]{align-self:end!important;justify-self:center!important}}
+@media(max-width:768px){}
 
 /* OneFlow shared shell: notification and procurement views share a native dialog. */
-html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx8-smartflow[open]{position:fixed!important;inset:16px 16px auto auto!important;margin:0!important;transform:none!important;width:min(350px,calc(100vw - 32px))!important;height:auto!important;block-size:auto!important;min-height:0!important;min-block-size:0!important;max-height:calc(100dvh - 32px)!important;max-block-size:calc(100dvh - 32px)!important;display:block!important;overflow:auto!important;align-content:start!important}
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx8-smartflow[open]{width:min(350px,calc(100vw - 32px))!important}
 html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx8-smartflow[open]>div{min-height:0!important;min-block-size:0!important;height:auto!important;block-size:auto!important}
 html body #mx7Dialog.mx-oneflow .mx8-mini-status:empty{display:none}
-@media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx8-smartflow[open]{inset:auto 0 0 0!important;margin:0 auto!important;width:100%!important;max-width:100%!important;border-radius:18px 18px 0 0!important;max-height:calc(100dvh - max(12px,env(safe-area-inset-top)))!important;max-block-size:calc(100dvh - max(12px,env(safe-area-inset-top)))!important}}
+@media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx8-smartflow[open]{width:100%!important;max-width:100%!important;border-radius:18px 18px 0 0!important}}
 
 /* V16 stable OneFlow slots */
-html body dialog#mx7Dialog.mx-oneflow.mx8-smartflow[open]{height:auto!important;min-height:0!important;block-size:auto!important;min-block-size:0!important;grid-template-rows:auto auto!important;align-content:start!important}
+html body dialog#mx7Dialog.mx-oneflow.mx8-smartflow[open]{grid-template-rows:auto auto!important}
 html body #mx7Dialog.mx-oneflow>[data-oneflow-header]{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:0!important}
 html body #mx7Dialog.mx-oneflow>[data-oneflow-body]{height:auto!important;min-height:0!important;block-size:auto!important;min-block-size:0!important;flex:0 1 auto!important}
 html body #mx7Dialog.mx-oneflow [hidden]{display:none!important}
 
 /* V17: stable shell geometry for both launcher and action views. */
-@media(min-width:769px){html body dialog#mx7Dialog.mx-oneflow:is(.mx71-quick-dialog,.mx8-smartflow)[open]{position:fixed!important;inset:16px 16px auto auto!important;margin:0!important;transform:none!important;width:min(350px,calc(100vw - 32px))!important;min-height:0!important;height:auto!important;block-size:auto!important;max-height:calc(100dvh - 32px)!important;display:block!important;animation:none!important}}
+@media(min-width:769px){html body dialog#mx7Dialog.mx-oneflow:is(.mx71-quick-dialog,.mx8-smartflow)[open]{width:min(350px,calc(100vw - 32px))!important;animation:none!important}}
 html body dialog#mx7Dialog.mx-oneflow:is(.mx71-quick-dialog,.mx8-smartflow)[open]::backdrop{background:rgba(0,0,0,.35)!important;animation:none!important;backdrop-filter:blur(2px)}
 html body #mx7Dialog.mx-oneflow>[data-oneflow-header]{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:8px!important}
 
-/* V18 adaptive popup placement, scoped to OneFlow only. */
-@media(min-width:769px){
-html body dialog#mx7Dialog.mx7-dialog.mx-oneflow[open]:not([data-mx-fullscreen]){position:fixed!important;inset:0!important;margin:auto!important;transform:none!important;height:fit-content!important;block-size:fit-content!important;min-height:0!important;min-block-size:0!important;max-height:calc(100dvh - 24px)!important;max-block-size:calc(100dvh - 24px)!important;max-width:calc(100vw - 24px)!important;overflow:auto!important;align-self:center!important;justify-self:center!important}
-html body dialog#mx7Dialog.mx7-dialog.mx-oneflow[data-mx-position="anchor"][open]:not([data-mx-fullscreen]){inset:var(--mx-position-y,12px) auto auto var(--mx-position-x,12px)!important;margin:0!important;align-self:start!important;justify-self:start!important}
+/* Master OneFlow geometry: desktop anchor or center, mobile bottom sheet. */
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow[open]:not([data-mx-fullscreen]){
+ position:fixed!important;box-sizing:border-box!important;display:block!important;
+ inset:0!important;margin:auto!important;transform:none!important;
+ height:auto!important;block-size:auto!important;min-height:0!important;min-block-size:0!important;
+ min-width:0!important;max-width:calc(100vw - 24px)!important;
+ max-height:calc(100dvh - 24px)!important;max-block-size:calc(100dvh - 24px)!important;
+ align-self:center!important;justify-self:center!important;align-content:start!important;
+ overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;
+ animation:none!important;transition:none!important;
 }
-@media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx-oneflow[open]:not([data-mx-fullscreen]){position:fixed!important;inset:auto 0 0 0!important;margin:0 auto!important;transform:none!important;min-height:0!important;min-block-size:0!important;height:fit-content!important;block-size:fit-content!important;max-height:calc(100dvh - max(12px,env(safe-area-inset-top)))!important;max-block-size:calc(100dvh - max(12px,env(safe-area-inset-top)))!important;border-radius:18px 18px 0 0!important;overflow:auto!important}}
+@media(min-width:769px){
+ html body dialog#mx7Dialog.mx7-dialog.mx-oneflow[data-mx-position="anchor"][open]:not([data-mx-fullscreen]){
+ inset:var(--mx-position-y,12px) auto auto var(--mx-position-x,12px)!important;margin:0!important;align-self:start!important;justify-self:start!important;
+ }
+}
+@media(max-width:768px){
+ html body dialog#mx7Dialog.mx7-dialog.mx-oneflow[open]:not([data-mx-fullscreen]){
+ inset:auto 0 0 0!important;margin:0 auto!important;width:100%!important;max-width:100%!important;
+ max-height:calc(100dvh - max(12px,env(safe-area-inset-top)))!important;max-block-size:calc(100dvh - max(12px,env(safe-area-inset-top)))!important;
+ border-radius:18px 18px 0 0!important;padding-bottom:max(12px,env(safe-area-inset-bottom))!important;align-self:end!important;
+ }
+}

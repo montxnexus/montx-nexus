@@ -459,7 +459,8 @@ function mx7Stock_(d,events,siteId,material,variant){
  const opening=events.filter(e=>e.kind==='opening'&&e.siteId===siteId&&e.material===material&&e.variant===variant).reduce((n,e)=>n+e.quantity,0);
  return Math.round((received+opening-used)*1000)/1000;
 }
-function mx7Requests_(events){const m=new Map();for(const e of events.flatMap(e=>e.kind==='requestBatch'?e.items.map((item,i)=>({...e,...item,id:e.id+'-'+(i+1),groupId:e.id,kind:'request',items:undefined})): [e])){if(e.kind==='request')m.set(e.id,{...e,status:'requested',received:0,history:[]});else if(e.kind==='requestEvent'){const r=m.get(e.requestId);if(!r)fail_('Material request history is incomplete.','INTEGRITY');r.history.push({status:e.status,at:e.at,actor:e.actor,quantity:e.quantity,receiptId:e.receiptId,receiptReference:e.receiptReference,notes:e.notes,supplier:e.supplier,eta:e.eta,assigned:e.assigned});if(e.status==='received'){r.received=Math.round((r.received+e.quantity)*1000)/1000;r.status=r.received>=r.quantity?'done':'partial';}else if(e.status==='reassigned')r.assigned=e.assigned;else r.status=e.status;r.lastEventAt=e.at;}}return [...m.values()];}
+function mxLoadMaterial_(name){return ['sand','kapachi','grit','metal','rubble','bricks'].includes(String(name).trim().toLowerCase());}
+function mx7Requests_(events){const m=new Map();for(const e of events.flatMap(e=>e.kind==='requestBatch'?e.items.map((item,i)=>({...e,...item,id:e.id+'-'+(i+1),groupId:e.id,kind:'request',items:undefined})): [e])){if(e.kind==='request')m.set(e.id,{...e,status:'requested',received:0,history:[]});else if(e.kind==='requestEvent'){const r=m.get(e.requestId);if(!r)fail_('Material request history is incomplete.','INTEGRITY');r.history.push({status:e.status,at:e.at,actor:e.actor,quantity:e.quantity,receiptId:e.receiptId,receiptReference:e.receiptReference,notes:e.notes,supplier:e.supplier,eta:e.eta,assigned:e.assigned});if(e.status==='received'){if(r.loadBased){r.actualReceived=Math.round(((r.actualReceived||0)+e.quantity)*1000)/1000;r.received+=1;}else r.received=Math.round((r.received+e.quantity)*1000)/1000;r.status=r.received>=r.quantity?'done':'partial';}else if(e.status==='reassigned')r.assigned=e.assigned;else r.status=e.status;r.lastEventAt=e.at;}}return [...m.values()];}
 function mx7VisibleRequests_(u,d,events){return mx7Requests_(events).filter(r=>mx7Can_(u,d,r.siteId,'material-inward.html')&&(u.role===ADMIN||r.actor===u.id||r.assigned===u.id));}
 // Company-bound configuration; never trust a browser-selected automatic assignee.
 function mx753PurchaseConfig_(){const raw=props_().getProperty('mx753PurchaseConfig');if(!raw)return {manager:'',backup:'',closing:'18:00'};const c=JSON.parse(raw);return {manager:String(c.manager||''),backup:String(c.backup||''),closing:/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(c.closing)?c.closing:'18:00'};}
@@ -495,10 +496,10 @@ function mx7CreateEvent_(a,u,users){
    const material=mx7Text_(item.material,120),variant=mx7Text_(item.variant||'',120,false),quantity=mx7Quantity_(item.quantity),deadline=dayBased?mx753DateDeadline_(item.requiredDate,mx753PurchaseConfig_().closing):Date.parse(item.deadline),classification=item.classification;
    if(!['material','consumable','equipment','direct','nonstock'].includes(classification))fail_('Select a product classification.');
    if(!Number.isFinite(deadline)||deadline<=Date.now()||deadline>Date.now()+366*86400000)fail_('Choose a future delivery deadline.');
-   let unit=mx7Text_(item.unit,24),stockAtRequest=null;
+   const loadBased=item.loadBased===true;if(loadBased&&(!dayBased||classification!=='material'||!mxLoadMaterial_(material)||!Number.isSafeInteger(quantity)))fail_('Invalid load count.');let unit=mx7Text_(item.unit,24),stockAtRequest=null;
    if(classification==='material'){const t=mx7Material_(d,material,variant);if(unit!==t.unit)fail_('Use the registered material unit.');unit=t.unit;stockAtRequest=mx7Stock_(d,events,e.siteId,t.name,variant);}
    if(['Bags','Nos.','Set','Pair','Box','Packet','Roll'].includes(unit)&&!Number.isInteger(quantity))fail_('Whole quantity required for '+unit+'.');
-   return {material,variant,unit,quantity,deadline:new Date(deadline).toISOString(),classification,stockAtRequest};
+   return {material,variant,unit,quantity,deadline:new Date(deadline).toISOString(),classification,stockAtRequest,...(loadBased?{loadBased:true}:{})};
   });
   break;
  }
@@ -528,7 +529,7 @@ function mx7CreateEvent_(a,u,users){
     mx7Site_(u,d,e.siteId,'material-inward.html','add');
     const key='mx75-'+id,delivery=p.delivery;
     if(!delivery||typeof delivery!=='object'||Array.isArray(delivery)||p.receiptId)fail_('Invalid receipt details.');
-    const q=mx7Quantity_(delivery.quantity);if(q>r.quantity-r.received+0.000001)fail_('Receipt exceeds remaining quantity.');
+    const q=mx7Quantity_(delivery.quantity);if(!r.loadBased&&q>r.quantity-r.received+0.000001)fail_('Receipt exceeds remaining quantity.');
     if(!mxDate_(delivery.date)||delivery.date>billingToday_())fail_('Choose a valid receipt date.');
     const supplier=mx7Text_(delivery.supplier,120),vehicle=mx7Text_(delivery.vehicle,40),challan=mx7Text_(delivery.challan,80),brand=r.material==='Cement'?mx7Text_(delivery.brand||'',100,false):'';
     const master=(d[SUPPLIER_KEY]||[]).find(s=>mxSupplierKey(s.name)===mxSupplierKey(supplier));const expected=mxSupplierRate(master,r.material,r.variant,e.siteId,delivery.date);
@@ -545,7 +546,7 @@ function mx7CreateEvent_(a,u,users){
     }
    }else receipt=d[MODULES[12]].find(x=>String(x.id)===String(p.receiptId)&&String(x.siteId)===e.siteId&&x.material===r.material&&x.date<=billingToday_());
    if(!receipt||receipt.mx75Request&&receipt.mx75Request!==r.id||events.some(x=>x.kind==='requestEvent'&&x.receiptId===String(receipt.id)&&x.variant===r.variant))fail_('Choose a matching unlinked Material Inward receipt.');
-   const q=mx7InwardQty_(receipt,r.variant);if(!Number.isFinite(q)||q<=0||q>r.quantity-r.received+0.000001)fail_('Receipt quantity must fit the remaining request quantity.');
+   const q=mx7InwardQty_(receipt,r.variant);if(!Number.isFinite(q)||q<=0||(!r.loadBased&&q>r.quantity-r.received+0.000001))fail_('Receipt quantity must fit the remaining request quantity.');
    Object.assign(e,{receiptId:String(receipt.id),variant:r.variant,quantity:q});
   }break;
  }
@@ -637,7 +638,7 @@ function mx7List_(u,users){
  const files=events.filter(e=>e.kind==='file'&&mx7Can_(u,d,e.siteId,'sites.html'));
  const checkPages={attendance:'attendance.html',machinery:'machinery.html',cement:'material-inward.html',steel:'material-inward.html',cash:'expenses.html',dpr:'attendance.html'};const dailyChecks=events.filter(e=>e.kind==='dailyCheck'&&checkPages[e.category]&&mx7Can_(u,d,e.siteId,checkPages[e.category]));
  const cash=events.filter(e=>e.kind==='cash'&&(u.role===ADMIN||e.holder===u.id&&mx7Can_(u,d,e.siteId,'expenses.html')));
- const safe=e=>{const {signature,fileId,digest,...r}=e;return r;};const purchase=mx753PurchaseConfig_(),assignments=Object.fromEntries(sites.filter(s=>mx7Can_(u,d,String(s.id),'material-inward.html','add')).map(s=>{const manager=mx753PurchaseTarget_(users,d,String(s.id));return [String(s.id),manager?{id:manager.id,name:manager.name}:null];}));return {ok:true,deviceApprovalCount:u.role===ADMIN?mx761Requests_(users).length:0,requirementsVersion:2,receiptVersion:1,dailyCheckVersion:1,purchaseVersion:1,supplierSuggestions:mx8SupplierSuggestions_(u,d,events),purchase:{closing:purchase.closing,assignments},sites:sites.map(s=>({id:String(s.id),name:s.name,status:s.status})),people:u.role===VIEWER?[]:eligible,requests:requests.map(r=>({...safe(r),assignedName:users.find(x=>x.id===r.assigned)?.name||''})),stockEvents:stockEvents.map(safe),dprs:dprs.map(safe),dailyChecks:dailyChecks.map(safe),files:files.map(safe),cash:cash.map(safe),checkedAt:new Date().toISOString()};
+ const safe=e=>{const {signature,fileId,digest,...r}=e;return r;};const purchase=mx753PurchaseConfig_(),assignments=Object.fromEntries(sites.filter(s=>mx7Can_(u,d,String(s.id),'material-inward.html','add')).map(s=>{const manager=mx753PurchaseTarget_(users,d,String(s.id));return [String(s.id),manager?{id:manager.id,name:manager.name}:null];}));return {ok:true,deviceApprovalCount:u.role===ADMIN?mx761Requests_(users).length:0,requirementsVersion:2,receiptVersion:1,loadVersion:1,dailyCheckVersion:1,purchaseVersion:1,supplierSuggestions:mx8SupplierSuggestions_(u,d,events),purchase:{closing:purchase.closing,assignments},sites:sites.map(s=>({id:String(s.id),name:s.name,status:s.status})),people:u.role===VIEWER?[]:eligible,requests:requests.map(r=>({...safe(r),assignedName:users.find(x=>x.id===r.assigned)?.name||''})),stockEvents:stockEvents.map(safe),dprs:dprs.map(safe),dailyChecks:dailyChecks.map(safe),files:files.map(safe),cash:cash.map(safe),checkedAt:new Date().toISOString()};
 }
 function mx7FolderChild_(parent,name){const matches=parent.getFoldersByName(name);if(matches.hasNext()){const f=matches.next();if(matches.hasNext())fail_('Duplicate folder name. Resolve in Drive.','CONFLICT');return f;}return parent.createFolder(name);}
 function mx7SiteFolder_(d,id){

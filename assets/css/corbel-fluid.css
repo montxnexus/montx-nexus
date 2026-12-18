@@ -299,3 +299,13 @@ html body #mx7Dialog :is(.mx7-form,.mx-smart-request-form) :is(input:not([type=r
 html body #mx7Dialog .mx-smart-days button{min-height:44px!important}
 }
 }
+
+/* Corbel master sizing: override fixed legacy SmartFlow block geometry. */
+@media screen{
+html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action.mx8-smartflow[open]:not([data-mx-fullscreen]){height:auto!important;block-size:auto!important;min-height:0!important;min-block-size:0!important;max-height:calc(100dvh - 32px)!important;max-block-size:calc(100dvh - 32px)!important;display:block!important;align-content:start!important}
+html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action.mx8-smartflow[open]>div:not(.mx7-row){height:auto!important;block-size:auto!important;min-height:0!important;min-block-size:0!important;flex:none!important}
+html body dialog#mx7Dialog .mx8-stage-body{min-height:0!important;align-content:start!important}
+html body dialog[open]:modal:not([data-mx-fullscreen]) :is(select.form-control,input.form-control,textarea.form-control){border-radius:10px;box-sizing:border-box}
+html body dialog[open]:modal:not([data-mx-fullscreen]) select.form-control{color:var(--text-primary,CanvasText);background-color:var(--bg-secondary,Canvas);color-scheme:inherit}
+@media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action.mx8-smartflow[open]:not([data-mx-fullscreen]){max-height:calc(100dvh - max(12px,env(safe-area-inset-top)))!important;max-block-size:calc(100dvh - max(12px,env(safe-area-inset-top)))!important}}
+}

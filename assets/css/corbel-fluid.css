@@ -381,3 +381,8 @@ html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx-phase-notifications[open] .m
 html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx-phase-notifications[open] > [data-oneflow-body] > .mx7-muted{margin:0 0 8px!important;font-size:12px!important}
 @media(min-width:769px){html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx-phase-notifications[open]{width:min(340px,calc(100vw - 24px))!important;max-width:340px!important;border-radius:16px!important}}
 html[data-theme="dark"] body #mx7Alerts[aria-expanded="true"]{background:#39332c!important;color:#ed943e!important;box-shadow:none!important;border-color:transparent!important}
+
+/* Dedicated close control, independent of shared .btn styling. */
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow[open] > [data-oneflow-header] > button.mx-oneflow-close[aria-label="Close"]{appearance:none!important;-webkit-appearance:none!important;background:none!important;border:0!important;box-shadow:none!important;outline:none!important;filter:none!important;transform:none!important;opacity:1!important;cursor:pointer;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;margin:0!important;display:grid!important;place-items:center!important;flex:0 0 44px!important}
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow[open] > [data-oneflow-header] > button.mx-oneflow-close[aria-label="Close"]:focus-visible{outline:2px solid currentColor!important;outline-offset:-3px!important}
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow[open] > [data-oneflow-header] > button.mx-oneflow-close svg{width:18px!important;height:18px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;pointer-events:none}

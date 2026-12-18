@@ -309,3 +309,6 @@ html body dialog[open]:modal:not([data-mx-fullscreen]) :is(select.form-control,i
 html body dialog[open]:modal:not([data-mx-fullscreen]) select.form-control{color:var(--text-primary,CanvasText);background-color:var(--bg-secondary,Canvas);color-scheme:inherit}
 @media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action.mx8-smartflow[open]:not([data-mx-fullscreen]){max-height:calc(100dvh - max(12px,env(safe-area-inset-top)))!important;max-block-size:calc(100dvh - max(12px,env(safe-area-inset-top)))!important}}
 }
+
+html body #mx7Dialog.mx8-mini-action .mx8-supplier-option{justify-content:space-between;min-height:44px;padding:7px 10px;border-radius:10px}
+html body #mx7Dialog.mx8-mini-action .mx8-supplier-option span{flex:1;min-width:0;overflow-wrap:anywhere}

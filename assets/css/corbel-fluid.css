@@ -366,3 +366,18 @@ html body dialog#mx7Dialog.mx-oneflow.mx-smart-request[open] .mx71-quick-tile{mi
 html body dialog#mx7Dialog.mx-oneflow.mx-smart-request[open] :is(.mx7-status,.mx76-action-footer):empty{display:none!important}
 html body dialog#mx7Dialog.mx-oneflow.mx-smart-request[open] > [data-oneflow-body]{padding:0!important;margin:0!important;min-width:0!important;overflow:visible!important}
 @media(min-width:769px){html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx-smart-request[open]{width:min(340px,calc(100vw - 24px))!important;max-width:340px!important;border-radius:16px!important}}
+
+/* V21 shared OneFlow header and compact notification home. */
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow[open]:not([data-mx-fullscreen]) > [data-oneflow-header]{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:44px!important;height:auto!important;padding:0!important;margin:0 0 8px!important;gap:8px!important}
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow[open]:not([data-mx-fullscreen]) > [data-oneflow-header] > button[aria-label="Close"]{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;flex:0 0 44px!important;display:grid!important;place-items:center!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;outline:none!important;color:var(--text-primary,CanvasText)!important;border-radius:10px!important;font-size:22px!important;line-height:1!important}
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow[open] > [data-oneflow-header] > button[aria-label="Close"]:focus-visible{outline:2px solid currentColor!important;outline-offset:-3px!important}
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow[open] > [data-oneflow-header] > button[aria-label="Close"]::before,html body dialog#mx7Dialog.mx7-dialog.mx-oneflow[open] > [data-oneflow-header] > button[aria-label="Close"]::after{content:none!important}
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx-phase-notifications[open] .mx-phase-notice-home{gap:8px!important;padding:0!important;margin:0!important}
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx-phase-notifications[open] .mx-phase-priority{padding:10px!important;gap:6px!important;margin:0 0 8px!important;border-radius:12px!important}
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx-phase-notifications[open] .mx-phase-priority p{margin:0!important;font-size:12px!important;line-height:1.4!important}
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx-phase-notifications[open] .mx-phase-priority button{min-height:44px!important;height:auto!important;padding:8px!important;border-radius:12px!important}
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx-phase-notifications[open] .mx71-quick-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;padding:0!important;margin:0!important}
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx-phase-notifications[open] .mx751-notice-tile{min-width:0!important;min-height:68px!important;height:auto!important;padding:8px 4px!important;gap:4px!important;border-radius:12px!important}
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx-phase-notifications[open] > [data-oneflow-body] > .mx7-muted{margin:0 0 8px!important;font-size:12px!important}
+@media(min-width:769px){html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx-phase-notifications[open]{width:min(340px,calc(100vw - 24px))!important;max-width:340px!important;border-radius:16px!important}}
+html[data-theme="dark"] body #mx7Alerts[aria-expanded="true"]{background:#39332c!important;color:#ed943e!important;box-shadow:none!important;border-color:transparent!important}

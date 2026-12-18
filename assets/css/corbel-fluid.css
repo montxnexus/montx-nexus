@@ -241,3 +241,12 @@ html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action[open]{
 html body dialog#mx7Dialog.mx8-mini-action[open]>div:not(.mx7-row){height:auto!important;min-height:0!important;block-size:auto!important;min-block-size:0!important;align-content:start!important}
 html body #mx7Dialog.mx8-mini-action .mx8-mini-actions button[type="submit"][aria-busy="true"]{background:#303236!important;color:#fff!important;border-color:#303236!important;opacity:.85!important}
 @media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action[open]{inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0!important;margin:0 auto!important;max-block-size:calc(100dvh - 24px - env(safe-area-inset-bottom))!important}}
+
+/* SmartFlow: compact right-side floating panel, bottom sheet on mobile. */
+html body dialog#mx7Dialog.mx7-dialog.mx8-smartflow[open]{inset:16px 20px auto auto!important;margin:0!important;height:fit-content!important;block-size:fit-content!important;max-height:calc(100dvh - 32px)!important;max-block-size:calc(100dvh - 32px)!important}
+html body #mx7Dialog.mx8-smartflow .mx8-mini-actions{grid-template-columns:minmax(0,1fr)!important}
+.mx8-flow-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 12px}
+.mx8-flow-progress span{font-size:10px;text-align:center;border-top:4px solid #8884;padding-top:5px;overflow-wrap:anywhere}
+.mx8-flow-progress span[data-state="done"]{border-color:#648e72}
+.mx8-flow-progress span[data-state="current"]{border-color:var(--text-primary,#555);font-weight:700}
+@media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx8-smartflow[open]{inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0!important;margin:0 auto!important;max-height:calc(100dvh - 24px - env(safe-area-inset-bottom))!important;max-block-size:calc(100dvh - 24px - env(safe-area-inset-bottom))!important}}

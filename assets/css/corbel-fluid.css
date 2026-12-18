@@ -258,3 +258,7 @@ html body dialog#mx7Dialog.mx8-smartflow::backdrop{animation:none!important;tran
 .mx8-smartflow .mx8-stage-complete{display:grid;gap:12px;padding:12px 0;}
 .mx8-smartflow .mx8-stage-complete button{min-height:44px;width:100%;}
 .mx8-smartflow .mx8-flow-progress span[data-state="current"]{border-color:#e77b28;}
+
+/* Keep panel geometry fixed while the verified stage changes. */
+html body dialog#mx7Dialog.mx7-dialog.mx8-smartflow[open]{height:min(640px,calc(100dvh - 32px))!important;block-size:min(640px,calc(100dvh - 32px))!important;}
+@media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx8-smartflow[open]{height:min(640px,calc(100dvh - 24px - env(safe-area-inset-bottom)))!important;block-size:min(640px,calc(100dvh - 24px - env(safe-area-inset-bottom)))!important;}}

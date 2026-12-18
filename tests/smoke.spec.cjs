@@ -35,3 +35,32 @@ for (const route of routes) {
     expect(overflow, route + ' has horizontal overflow').toBe(false);
   });
 }
+
+test('material request SmartFlow uses the current release and responsive panel', async ({ page, request }) => {
+  const html = await (await request.get('/index.html')).text();
+  const sw = await (await request.get('/sw.js')).text();
+  expect(html).toContain('name="montx-release" content="7.6-smartflow-02"');
+  expect(html).toContain('corbel-fluid.css?v=7.6-smartflow-02');
+  expect(html).toContain('turbo-ui.js?v=7.6-smartflow-02');
+  expect(sw).toContain("montx-offline-7.6-smartflow-02");
+  await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
+  const measurements = await page.evaluate(() => {
+    const dialog = document.createElement('dialog');
+    dialog.id = 'mx7Dialog';
+    dialog.className = 'mx7-dialog mx8-mini-action mx8-smartflow';
+    dialog.innerHTML = '<div class="mx7-row"><h2>Confirm order</h2></div><div><form class="mx7-form"><button type="button">Confirm order</button></form></div>';
+    document.body.append(dialog);
+    dialog.showModal();
+    const rect = dialog.getBoundingClientRect();
+    const result = { left: rect.left, right: rect.right, bottom: rect.bottom, width: innerWidth, height: innerHeight };
+    dialog.close();
+    dialog.remove();
+    return result;
+  });
+  if (measurements.width > 768) {
+    expect(measurements.right).toBeGreaterThan(measurements.width - 60);
+    expect(measurements.left).toBeGreaterThan(measurements.width / 2);
+  } else {
+    expect(measurements.bottom).toBeGreaterThan(measurements.height - 65);
+  }
+});

@@ -1,25 +1,25 @@
 <!doctype html>
 <html lang="en" data-theme="light">
-<head><meta name="montx-release" content="7.6-master-modernization">
+<head><meta name="montx-release" content="7.6-smartflow-02">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MontX Nexus | Payment Queue</title>
 <link href="assets/vendor/bootstrap-5.3.6.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="assets/css/style.css?v=7.6-master-modernization" rel="stylesheet">
+<link href="assets/css/style.css?v=7.6-smartflow-02" rel="stylesheet">
 
-<link href="assets/css/haven.css?v=7.6-master-modernization" rel="stylesheet">
+<link href="assets/css/haven.css?v=7.6-smartflow-02" rel="stylesheet">
 
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('montx-theme')||'light'}catch{}</script>
-<link rel="preload" as="script" href="assets/js/payment-queue.js?v=7.6-master-modernization">
-<link rel="stylesheet" href="assets/css/payment-queue.css?v=7.6-master-modernization" data-mx7-route-css>
-<link rel="icon" href="assets/img/favicon.png" type="image/png"><link rel="stylesheet" href="assets/css/turbo-core.css?v=7.6-master-modernization">
+<link rel="preload" as="script" href="assets/js/payment-queue.js?v=7.6-smartflow-02">
+<link rel="stylesheet" href="assets/css/payment-queue.css?v=7.6-smartflow-02" data-mx7-route-css>
+<link rel="icon" href="assets/img/favicon.png" type="image/png"><link rel="stylesheet" href="assets/css/turbo-core.css?v=7.6-smartflow-02">
 
 
 
-<link rel="stylesheet" href="assets/css/turbo-ui.css?v=7.6-master-modernization">
+<link rel="stylesheet" href="assets/css/turbo-ui.css?v=7.6-smartflow-02">
 
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111214"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="assets/img/pwa-192.png">
-<link rel="stylesheet" href="assets/css/corbel-fluid.css?v=7.6-master-modernization"></head>
+<link rel="stylesheet" href="assets/css/corbel-fluid.css?v=7.6-smartflow-02"></head>
 <body data-mx67-page="payments" class="montx-locked montx-loading">
 <div class="mx-infinity-loader" role="status" aria-label="Loading workspace"><svg viewBox="0 0 110 64" width="110" height="64" aria-hidden="true" focusable="false"><path class="mx-infinity-track" d="M55 32 C18 -26 -13 60 23 55 C37 55 43 44 55 32 C92 -26 123 60 87 55 C73 55 67 44 55 32" pathLength="100"/><path class="mx-infinity-flow" d="M55 32 C18 -26 -13 60 23 55 C37 55 43 44 55 32 C92 -26 123 60 87 55 C73 55 67 44 55 32" pathLength="100"/></svg></div><script>(function(){setTimeout(function(){if(window.MontXStartupStarted||!document.body.classList.contains('montx-loading')||document.querySelector('.mx-boot-error'))return;var b=document.createElement('section');b.className='mx-boot-error';b.id='mx-shell-stalled';var h=document.createElement('h2');h.textContent='Workspace files are taking too long';var p=document.createElement('p');p.textContent='Startup scripts did not finish loading [SHELL_START]. Reload this page. Your saved company and pending records have not been cleared.';var a=document.createElement('button');a.type='button';a.textContent='Reload workspace';a.onclick=function(){location.reload()};b.appendChild(h);b.appendChild(p);b.appendChild(a);document.body.appendChild(b);document.body.classList.remove('montx-loading');},25000);})();</script>
 <div class="glow glow-a"></div><div class="glow glow-b"></div>
@@ -59,6 +59,6 @@
 <footer>© 2026 MontX Nexus <span>Company workspace</span></footer></main></div>
 <div class="modal" id="paymentModal" tabindex="-1" aria-labelledby="pqTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><form id="pqForm"><div class="modal-header"><h5 class="modal-title" id="pqTitle">Add payment</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body mx-modal-fields"><input type="hidden" id="pqId"><label class="mx-field">Payee / vendor name *<input type="text" id="pqPayee" class="form-control" maxlength="120" required placeholder="Enter name"></label><label class="mx-field">Site<select id="pqSite" class="form-select"></select></label><label class="mx-field">Date *<input type="date" id="pqDate" class="form-control" required></label><label class="mx-field">Amount (₹) *<input type="number" id="pqAmount" class="form-control" min="0.01" max="1000000000" step="0.01" required inputmode="decimal" placeholder="0.00"></label><label class="mx-field">Description<textarea id="pqDescription" class="form-control" rows="2" maxlength="500" placeholder="Payment details"></textarea></label><label class="mx-field">Status<select id="pqStatus" class="form-select"><option value="unpaid">Unpaid</option><option value="in_process">In Process</option><option value="paid">Paid</option></select></label><p class="text-danger mb-0" id="pqError" role="alert"></p></div><div class="modal-footer"><button type="button" class="btn btn-outline-soft" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary"><i class="bi bi-check-lg" aria-hidden="true"></i> Save payment</button></div></form></div></div></div>
 <div class="modal" id="billModal" tabindex="-1" aria-labelledby="billTitle" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><div><h5 id="billTitle" class="modal-title">Monthly bill</h5><small id="billSubtitle"></small></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><div id="billDetails"></div><form id="billPayForm"><h6>Record actual payment</h6><div class="bill-pay-grid"><label>Payment amount (₹)<input class="form-control" id="billPayAmount" type="number" min="0.01" step="0.01" required></label><label>Mode<select id="billPayMode" class="form-select"><option>Bank Transfer</option><option>UPI</option><option>Cash</option><option>Cheque</option><option>Other</option></select></label></div><label class="d-block mt-2">Transaction reference / note<input id="billPayReference" class="form-control" maxlength="200" placeholder="UTR or receipt reference"></label><p id="billPayPreview" class="pq-meta mt-2"></p><button id="billPaySubmit" type="submit" class="btn btn-primary mt-2">Record payment</button></form><p class="text-danger mt-2" role="alert" id="billError"></p></div><div class="modal-footer"><button type="button" id="billWhatsApp" class="btn btn-outline-soft">WhatsApp / attach PDF</button><button type="button" id="billPdf" class="btn btn-outline-soft">Print / Save Hisab PDF</button><button type="button" class="btn btn-outline-soft" data-bs-dismiss="modal">Close</button></div></div></div></div>
-<script defer src="assets/js/turbo-start.js?v=7.6-master-modernization"></script>
-<script defer src="assets/vendor/bootstrap-5.3.6.bundle.min.js"></script><script defer src="assets/js/turbo-runtime.js?v=7.6-master-modernization"></script><script defer src="assets/js/router.js?v=7.6-master-modernization"></script><script defer src="assets/js/turbo-reports.js?v=7.6-master-modernization"></script><script defer src="assets/js/app.js?v=7.6-master-modernization"></script><script type="text/montx" src="assets/js/payment-queue.js?v=7.6-master-modernization"></script><script type="text/montx" src="assets/js/automatic-billing.js?v=7.6-master-modernization"></script><script defer src="assets/js/turbo-ui.js?v=7.6-master-modernization"></script>
+<script defer src="assets/js/turbo-start.js?v=7.6-smartflow-02"></script>
+<script defer src="assets/vendor/bootstrap-5.3.6.bundle.min.js"></script><script defer src="assets/js/turbo-runtime.js?v=7.6-smartflow-02"></script><script defer src="assets/js/router.js?v=7.6-smartflow-02"></script><script defer src="assets/js/turbo-reports.js?v=7.6-smartflow-02"></script><script defer src="assets/js/app.js?v=7.6-smartflow-02"></script><script type="text/montx" src="assets/js/payment-queue.js?v=7.6-smartflow-02"></script><script type="text/montx" src="assets/js/automatic-billing.js?v=7.6-smartflow-02"></script><script defer src="assets/js/turbo-ui.js?v=7.6-smartflow-02"></script>
 </body></html>

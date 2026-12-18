@@ -245,7 +245,7 @@ function openRequestAction(r,status,label,reuse=null){const box=reuse?.open?reus
  for(const x of snapshot?.supplierSuggestions||[])if(String(x.siteId)===String(r.siteId)&&same(x.material,r.material)&&same(x.variant,r.variant))add(x.name);
  if(can('material-inward.html')&&!MontX.hasPending?.()){
  for(const x of read('montx-inward-deliveries-v1'))if(String(x.siteId)===String(r.siteId)&&same(x.material,r.material)&&(same(x.variant,r.variant)||(x.lines||[]).some(l=>same(l.size,r.variant))))add(x.supplier);
- for(const m of master)if((m.rates||[]).some(q=>same(q.material,r.material)&&same(q.variant,r.variant)&&(!q.siteId||String(q.siteId)===String(r.siteId))&&q.date<=MontXToday()))add(m.name);
+ for(const m of master)add(m.name);
  }
  const group=el('fieldset','','mx8-supplier-options');group.append(el('legend','Select supplier'));form.append(group);
  supplier=field(form,'Supplier name');supplier.required=true;const manual=supplier.closest('label');

@@ -20,6 +20,6 @@ await stat(path.join(out, 'assets', 'css'));
 console.log('Prepared static MontX V7.6 Cloudflare assets in dist/');
 
 // Every deployed build uses the same release token for HTML and service worker.
-const release='7.6-oneflow-17';
+const release='7.6-oneflow-18';
 for(const entry of entries){if(entry.isFile()&&/\.html$/i.test(entry.name)){const file=path.join(out,entry.name);const html=await readFile(file,'utf8');await writeFile(file,html.replaceAll('7.6-smartflow-02',release));}}
 const worker=path.join(out,'sw.js');await writeFile(worker,(await readFile(worker,'utf8')).replaceAll('7.6-smartflow-02',release));

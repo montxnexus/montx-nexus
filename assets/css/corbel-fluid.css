@@ -230,3 +230,14 @@ html body #mx7Dialog.mx8-mini-action .mx8-supplier-option{display:flex!important
 html body #mx7Dialog.mx8-mini-action .mx8-supplier-option:has(input:checked){background:rgba(128,128,128,.13);border-color:currentColor}
 html body #mx7Dialog.mx8-mini-action .mx8-supplier-option input{width:18px!important;height:18px!important;min-height:0!important;accent-color:#737773;margin:0;flex:none}
 @media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action[open]{margin:auto auto max(12px,env(safe-area-inset-bottom))!important;max-height:calc(100dvh - 24px - env(safe-area-inset-bottom))!important}}
+
+/* Fit native top-layer dialogs to their content, not the available viewport. */
+html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action[open]{
+ position:fixed!important;display:block!important;box-sizing:border-box!important;
+ height:fit-content!important;block-size:fit-content!important;min-block-size:0!important;
+ max-block-size:calc(100dvh - 32px)!important;align-content:start!important;
+ inset:0!important;margin:auto!important;overflow-y:auto!important;overflow-x:hidden!important;
+}
+html body dialog#mx7Dialog.mx8-mini-action[open]>div:not(.mx7-row){height:auto!important;min-height:0!important;block-size:auto!important;min-block-size:0!important;align-content:start!important}
+html body #mx7Dialog.mx8-mini-action .mx8-mini-actions button[type="submit"][aria-busy="true"]{background:#303236!important;color:#fff!important;border-color:#303236!important;opacity:.85!important}
+@media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action[open]{inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0!important;margin:0 auto!important;max-block-size:calc(100dvh - 24px - env(safe-area-inset-bottom))!important}}

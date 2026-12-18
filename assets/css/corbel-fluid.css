@@ -312,3 +312,12 @@ html body dialog[open]:modal:not([data-mx-fullscreen]) select.form-control{color
 
 html body #mx7Dialog.mx8-mini-action .mx8-supplier-option{justify-content:space-between;min-height:44px;padding:7px 10px;border-radius:10px}
 html body #mx7Dialog.mx8-mini-action .mx8-supplier-option span{flex:1;min-width:0;overflow-wrap:anywhere}
+
+/* V13 compact master requirements and SmartFlow geometry */
+html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action.mx8-smartflow[open]{height:auto!important;block-size:auto!important;min-height:0!important;min-block-size:0!important;max-height:calc(100dvh - 32px)!important;max-block-size:calc(100dvh - 32px)!important;align-self:start!important;justify-self:end!important}
+html body #mx7Dialog .mx72-request-group{padding:8px!important;margin:0 0 8px!important;gap:6px!important;border-radius:12px!important}
+html body #mx7Dialog .mx71-requirement{padding:9px!important;margin:4px 0!important;gap:6px!important;border-radius:12px!important;min-height:0!important}
+html body #mx7Dialog .mx71-meta{gap:4px!important;padding:5px 0!important}
+html body #mx7Dialog .mx71-requirement details>summary{padding:5px 0!important;min-height:32px!important}
+html body #mx7Dialog .mx72-group-head{gap:3px!important;margin:0!important}
+@media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action.mx8-smartflow[open]{align-self:end!important;justify-self:center!important}}

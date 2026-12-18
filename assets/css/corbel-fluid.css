@@ -321,3 +321,9 @@ html body #mx7Dialog .mx71-meta{gap:4px!important;padding:5px 0!important}
 html body #mx7Dialog .mx71-requirement details>summary{padding:5px 0!important;min-height:32px!important}
 html body #mx7Dialog .mx72-group-head{gap:3px!important;margin:0!important}
 @media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx8-mini-action.mx8-smartflow[open]{align-self:end!important;justify-self:center!important}}
+
+/* OneFlow shared shell: notification and procurement views share a native dialog. */
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx8-smartflow[open]{position:fixed!important;inset:16px 16px auto auto!important;margin:0!important;transform:none!important;width:min(350px,calc(100vw - 32px))!important;height:auto!important;block-size:auto!important;min-height:0!important;min-block-size:0!important;max-height:calc(100dvh - 32px)!important;max-block-size:calc(100dvh - 32px)!important;display:block!important;overflow:auto!important;align-content:start!important}
+html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx8-smartflow[open]>div{min-height:0!important;min-block-size:0!important;height:auto!important;block-size:auto!important}
+html body #mx7Dialog.mx-oneflow .mx8-mini-status:empty{display:none}
+@media(max-width:768px){html body dialog#mx7Dialog.mx7-dialog.mx-oneflow.mx8-smartflow[open]{inset:auto 0 0 0!important;margin:0 auto!important;width:100%!important;max-width:100%!important;border-radius:18px 18px 0 0!important;max-height:calc(100dvh - max(12px,env(safe-area-inset-top)))!important;max-block-size:calc(100dvh - max(12px,env(safe-area-inset-top)))!important}}
